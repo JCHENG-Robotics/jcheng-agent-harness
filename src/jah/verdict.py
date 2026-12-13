@@ -32,6 +32,8 @@ def review(bundle,replay,out=None,review_file=None):
 
 def decide(repo,record,candidate,bundle,replay,review_file):
     data=thaw(record)
+    from .integration import check_binding
+    check_binding(repo,data)
     evidence=inspect(bundle)
     require(evidence["candidate"]==candidate and evidence["freeze_digest"]==digest(data)
             and evidence["changes"]==scope(repo,data["task"],candidate),"candidate mismatch")

@@ -19,7 +19,7 @@ from .adapters.activity import reference
 COMMANDS={
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
- "task validate":"task","route":"task","task freeze":"task out previous?",
+ "task validate":"task","route":"task","task freeze":"task out previous? repo?",
  "verify":"freeze candidate out repo?", "evidence validate":"bundle",
  "review replay":"freeze candidate out repo?", "review record":"bundle replay out",
  "review validate":"review bundle replay?", "verdict":"freeze candidate bundle review replay? repo?",
@@ -53,6 +53,8 @@ def dispatch(a):
     if cmd=="init-local":
         return init(a.out)
     if cmd=="doctor":
+        from .integration import binding
+        binding(a.repo)
         lock=Path(a.repo)/".jah/lock.json"
         return {"version":VERSION,"repo":str(Path(a.repo).resolve(strict=True)),
              "lock":check_lock(load(lock)) if lock.exists() else "unmanaged",
@@ -71,7 +73,7 @@ def dispatch(a):
     if cmd=="skill":
         return prepare(a.name,load(a.task))
     if cmd=="task freeze":
-        return freeze(load(a.task),a.out,a.previous)
+        return freeze(load(a.task),a.out,a.previous,a.repo)
     if cmd in ("verify","review replay"):
         return produce(a.repo,load(a.freeze),a.candidate,a.out,"verifier" if cmd=="verify" else "reviewer")
     if cmd=="evidence validate":

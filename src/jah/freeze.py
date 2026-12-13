@@ -7,11 +7,8 @@ from .playbook import validate_plan
 from .skills import catalog
 from .trust import authority,envelope,open_signed,protected
 
-def release_hash():
-    names=("profiles","policies","playbooks","routes","checks","contracts","skills","integrations")
-    return digest({"version":VERSION,"files":{str(p.relative_to(ROOT)):sha(p.read_bytes())
-        for name in names for p in sorted((ROOT/name).rglob("*"))
-        if p.is_file() and "__pycache__" not in p.parts}})
+from .release import release_hash
+from .integration import binding
 
 def material(task):
     result=route(task)
@@ -44,7 +41,7 @@ def check_grant(task,approval):
     if not set(grant["actions"])<=set(host["actions"]):
         raise PermissionError("host restrictions")
 
-def freeze(task,out,previous=None):
+def freeze(task,out,previous=None,repo="."):
     fields=material(task)
     if task["revision"]!=1:
         require(previous is not None,"missing previous freeze")
@@ -59,7 +56,7 @@ def freeze(task,out,previous=None):
           actions=task["requested_capabilities"],start=now(),destination="local",revocation_source="authority",
           end=(datetime.now(timezone.utc)+timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     check_grant(task,grant)
-    body=dict(task=task,freeze=entry,approval=grant)
+    body=dict(task=task,freeze=entry,approval=grant,adoption=binding(repo,task))
     publish(out,envelope(body,"owner"))
     return {"freeze_digest":digest(body),"trust":"protected" if protected() else "local"}
 

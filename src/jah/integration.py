@@ -4,9 +4,10 @@ import os
 from pathlib import Path
 import tempfile
 from .contracts import ROOT,digest,load,sha,require,validate,inside,publish,now
-from .freeze import release_hash
+from .release import release_hash
 from .trust import envelope,open_signed
 from . import VERSION
+from .policy import PROFILES
 
 SKILL=".agents/skills/jah-task/SKILL.md"
 PATHS=("AGENTS.md",SKILL,".jah/lock.json",".jah/profile.yaml")
@@ -17,6 +18,7 @@ def check_lock(signed):
     from .contracts import utc
     require(utc(body["expires"]) and body["expires"]>now() and lock["release"]==VERSION and
             lock["bundle_sha256"]==release_hash(),"expired or mismatched release")
+    require(body.get("profile","read-only") in PROFILES,"unregistered profile")
     return lock
 
 def current(repo):
@@ -34,6 +36,7 @@ def plan(repo,bundle):
     from .contracts import canonical
     lock=load(inside(bundle,"lock.json"))
     check_lock(lock)
+    require(not inside(repo,"AGENTS.override.md").exists(),"instruction override")
     before=current(repo)
     template=ROOT/"integrations/codex/templates"
     entry=(template/"AGENTS.md").read_text()
@@ -42,7 +45,7 @@ def plan(repo,bundle):
         raise PermissionError("managed entry conflict")
     after={"AGENTS.md":text if text.endswith(entry) else text+("\n" if text else "")+entry,
            SKILL:(template/"SKILL.md").read_text(),".jah/lock.json":canonical(lock).decode()+"\n",
-           ".jah/profile.yaml":'{"profile":"read-only"}\n'}
+           ".jah/profile.yaml":canonical({"profile":lock["body"].get("profile","read-only")}).decode()+'\n'}
     require(len(after["AGENTS.md"].encode())<=32768,"instruction overflow")
     for name in PATHS[1:]:
         if before[name] is not None and before[name]!=after[name]:
@@ -86,5 +89,34 @@ def apply(repo,bundle,request,receipt):
 def rollback(repo,receipt):
     p=open_signed(load(receipt),"owner")
     require(p["root"]==sha(str(Path(repo).resolve()).encode()),"wrong target")
-    write(repo,p["after"],p["before"])
+    actual=current(repo)
+    if any(actual[k] not in (p["before"][k],p["after"][k]) for k in PATHS):
+        raise PermissionError("conflict after integration")
+    write(repo,actual,p["before"])
     return {"restored":list(p["patch"])}
+
+def binding(repo,task=None):
+    lock=inside(repo,".jah/lock.json")
+    profile=inside(repo,".jah/profile.yaml")
+    if not lock.exists():
+        if profile.exists() or (task and task["repository"]!="example/manifest-audit"):
+            raise PermissionError("signed adoption required")
+        return None
+    from .contracts import canonical
+    signed=load(lock)
+    check_lock(signed)
+    name=signed["body"].get("profile","read-only")
+    if load(profile)!={"profile":name}:
+        raise PermissionError("unsigned profile")
+    if task and (name!=task["profile"] or not set(task["requested_capabilities"])<=set(PROFILES[name])):
+        raise PermissionError("repository profile")
+    entry=(ROOT/"integrations/codex/templates/AGENTS.md").read_text()
+    files=current(repo)
+    require(not inside(repo,"AGENTS.override.md").exists() and
+            (files["AGENTS.md"] or "").endswith(entry) and files[SKILL]==
+            (ROOT/"integrations/codex/templates/SKILL.md").read_text(),"managed drift")
+    return digest(files)
+
+def check_binding(repo,data):
+    if binding(repo,data["task"])!=data.get("adoption"):
+        raise PermissionError("changed adoption")

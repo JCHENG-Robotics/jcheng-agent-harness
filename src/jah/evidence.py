@@ -32,6 +32,8 @@ def summarize(task,rows):
 
 def produce(repo,record,candidate,out,role="verifier"):
     data=thaw(record)
+    from .integration import check_binding
+    check_binding(repo,data)
     task=data["task"]
     changes,rows=execute(repo,task,candidate)
     out=Path(out)
