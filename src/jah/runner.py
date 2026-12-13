@@ -97,7 +97,7 @@ def interpret(case,code,data):
 def execute(repo,task,candidate):
     registry=load(ROOT/"checks/registry.yaml")
     probe=ROOT/"checks/offline/check.py"
-    require(set(task["inputs"][i]["id"] for i in range(len(task["inputs"])))=={"fixture.index"} and
+    require({row["id"] for row in task["inputs"]}=={"fixture.index"} and
             task["inputs"][0]["sha256"]==sha(probe.read_bytes()),"unbound fixture")
     learning=task["repository"]=="JCHENG-Robotics/jcheng-learning"
     if learning:

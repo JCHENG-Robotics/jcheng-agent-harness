@@ -42,6 +42,9 @@ def check_grant(task,approval):
         raise PermissionError("host restrictions")
 
 def freeze(task,out,previous=None,repo="."):
+    from pathlib import Path
+    if task.get("repository")!="example/manifest-audit":
+        require(not Path(out).resolve().is_relative_to(Path(repo).resolve()),"freeze inside candidate")
     fields=material(task)
     if task["revision"]!=1:
         require(previous is not None,"missing previous freeze")

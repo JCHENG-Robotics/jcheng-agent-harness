@@ -7,7 +7,7 @@ from .contracts import digest,require,load,inside,publish,sha,now,validate
 from .trust import envelope,open_signed
 from .freeze import thaw
 from .runner import execute,interpret
-from .contracts import ROOT,canonical
+from .contracts import ROOT,canonical,utc
 from .adapters.activity import reference
 
 def status(results):
@@ -37,6 +37,7 @@ def produce(repo,record,candidate,out,role="verifier"):
     task=data["task"]
     changes,rows=execute(repo,task,candidate)
     out=Path(out)
+    require(not out.resolve().is_relative_to(Path(repo).resolve()),"output in candidate")
     out.mkdir(mode=0o700)
     (out/"evidence").mkdir()
     (out/"logs").mkdir()
@@ -66,6 +67,8 @@ def inspect(bundle,role="verifier"):
     root=Path(bundle)
     require(not root.is_symlink(),"bundle link")
     manifest=open_signed(load(inside(root,"manifest.json")),role)
+    require(set(manifest)=={"version","freeze_digest","candidate","changes","files","activity","issued_at","expires"}
+            and utc(manifest["issued_at"]) and utc(manifest["expires"]),"manifest shape")
     require(manifest["version"]=="1.0" and manifest["issued_at"]<=now()<manifest["expires"],"expired manifest")
     actual={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() or p.is_symlink()}
     require(actual==set(manifest["files"])|{"manifest.json"},"incomplete bundle")
@@ -83,6 +86,10 @@ def inspect(bundle,role="verifier"):
         expected.update([name,log])
         e=validate("evidence",load(inside(root,name)))
         row=load(inside(root,log))
+        require(e["evidence_id"]==f"E-{i}" and e["finished_at"]<=manifest["issued_at"]
+                and e["started_at"]>=data["freeze"]["issued_at"] and
+                set(row)=={"id","target","commit","check_id","result","observation","code","start","end"},
+                "evidence timing or unexpected fields")
         require(e["candidate_commit"]==manifest["candidate"] and e["freeze_digest"]==digest(data)
             and e["task_digest"]==digest(task) and e["task_id"]==task["task_id"]
             and e["mode"]=="offline" and e["issuer"]==role and e["attempt"]==1

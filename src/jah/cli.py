@@ -108,7 +108,7 @@ def main(argv=None):
         result=dispatch(a)
         state=result.get("decision") or result.get("status") or result.get("checks")
         code={"deny":3,"rejected":4,"blocked":5,"needs_input":5}.get(state,0) if isinstance(state,str) else 0
-    except (ValueError,KeyError,TypeError,PermissionError,OSError,subprocess.SubprocessError) as exc:
+    except (ValueError,KeyError,TypeError,AttributeError,IndexError,PermissionError,OSError,subprocess.SubprocessError) as exc:
         code=(3 if isinstance(exc,PermissionError) else 5 if isinstance(exc,FileNotFoundError) else
               6 if isinstance(exc,(OSError,subprocess.SubprocessError)) else 2)
         reason=str(exc) if type(exc) in (ValueError,PermissionError) else type(exc).__name__

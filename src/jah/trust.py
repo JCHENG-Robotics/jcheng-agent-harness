@@ -15,6 +15,7 @@ def root():
 def protected():
     home=root()
     return (home==Path("/etc/jah") and os.getuid()!=0 and
+            not any(os.access(home/(r+".key"),os.R_OK) for r in ROLES) and
             all(p.stat().st_uid==0 and not os.access(p,os.W_OK)
                 for p in [home,*[home/(r+".pub") for r in ROLES],home/"authority.json"]))
 

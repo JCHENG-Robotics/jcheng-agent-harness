@@ -23,12 +23,12 @@ def now():
 
 @formats.checks("utc", raises=ValueError)
 def utc(value):
-    return bool(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ",value)
+    return isinstance(value,str) and bool(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ",value)
                 and datetime.strptime(value,"%Y-%m-%dT%H:%M:%SZ"))
 
 @formats.checks("relative")
 def relative(value):
-    return bool(value and re.fullmatch(r"[a-zA-Z0-9_./@+-]+",value)
+    return bool(isinstance(value,str) and value and re.fullmatch(r"[a-zA-Z0-9_./@+-]+",value)
                 and not set(value.split("/")) & {"",".","..",".git"})
 
 def inside(root, name):
@@ -67,7 +67,7 @@ def canonical(obj):
     return data
 
 def parse(data):
-    require(len(data)<=MAX,"input too large")
+    require(isinstance(data,(str,bytes)) and len(data)<=MAX,"input too large")
     try:
         obj=json.loads(data,object_pairs_hook=pairs,parse_float=invalid,parse_constant=invalid)
         canonical(obj)

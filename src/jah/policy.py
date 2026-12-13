@@ -1,9 +1,9 @@
 """Policy intersects explicit host grants with the local release ceiling."""
-import json
+from .contracts import load
 from . import ROOT
 
 def config(file):
-    return json.loads((ROOT / file).read_text())
+    return load(ROOT / file)
 
 CAPS = config("policies/capabilities.yaml")
 RULES = config("policies/rules.yaml")

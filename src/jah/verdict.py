@@ -37,7 +37,13 @@ def decide(repo,record,candidate,bundle,replay,review_file):
     evidence=inspect(bundle)
     require(evidence["candidate"]==candidate and evidence["freeze_digest"]==digest(data)
             and evidence["changes"]==scope(repo,data["task"],candidate),"candidate mismatch")
+    if evidence["checks"]!="accepted":
+        return dict(status=evidence["checks"],candidate_commit=candidate,freeze_digest=digest(data),
+                    results=evidence["results"],reason="prerequisite checks")
     doc=review(bundle,replay,review_file=review_file)
+    if data["task"]["repository"]=="example/manifest-audit":
+        raise PermissionError("synthetic rehearsal cannot issue protected verdict")
+    thaw(record)
     conclusion=status(evidence["results"]+[{"status":doc["conclusion"]}])
     if any(f["severity"]=="blocking" for f in doc["findings"]):
         conclusion="rejected"
