@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jah:lock:1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "release",
+    "source_commit",
+    "bundle_sha256",
+    "contracts_major",
+    "compatibility"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "release": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "maxLength": 40
+    },
+    "bundle_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "contracts_major": {
+      "const": 1
+    },
+    "compatibility": {
+      "type": "object",
+      "required": [
+        "python_min",
+        "adapter"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "python_min": {
+          "enum": [
+            "3.11",
+            "3.12"
+          ]
+        },
+        "adapter": {
+          "const": "codex-v1"
+        }
+      }
+    }
+  }
+}

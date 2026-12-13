@@ -1,0 +1,339 @@
+[
+  {
+    "repo": ".github",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "847f7c53c1591464e6f7687ae6f217a9e75e46ea",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/reusable-ros-build.yml": "a0c91ef886f28798e650f73655eab6a001f0d51bea9ece416f7e36db6026b887",
+      ".github/workflows/ci.yml": "2ee1c8030725d14ccfb2afdc6bd823b52aa9019f0ffbc6bb87c0c4cfa36ff504",
+      ".github/workflows/reusable-integration-mock.yml": "5563d46f31e2c840b428a07d283f19472fb6481c9972aec87eaed0076e682e73",
+      ".github/workflows/reusable-contract-check.yml": "27966ee57c824d13e845472918bdc1795ad4c6f80276afc5b59898d18a6777d0",
+      ".github/workflows/reusable-release.yml": "e1203b30bb70504813b17ebffe7998b6c1bca7d1e53c53eb69b002ab466dfc75",
+      ".github/workflows/reusable-security.yml": "d3fa68e361a92289556565de919c79979684316866bafdfe660402b289be816b",
+      ".github/workflows/org-health.yml": "e4b4c8cc845e534c21bc76f6b66b69510c105fa91a34f10787bb35861fc90066",
+      ".github/workflows/reusable-python.yml": "245ffbdb244fae8c4bd633d841e13d67e870d826103b2c1944e750c653e0dcc1",
+      ".github/CODEOWNERS": "f1f485d2e34f173b1eb11ef23269eab80916da5cc77f48c55ac7f4516868e60b"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-applications",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "75167513a9d27c863b9c946d0f993b949f9f8ceb",
+    "dirty": false,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "39ac1df1b1e8a600141a2ec5f5c71ad1729c383acb05ea163b43c1b4ad962c3a",
+      "capability.yaml": "fa56ac11bb7c54adddfc34400a3db531469f023c9a535218a145f34c28b2ee0f",
+      ".github/CODEOWNERS": "0e0211f7baa890965bfc1c8dddb734d23a825c0bb4d44c6d0c8b0fe6baa1763b"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-benchmark",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "f073ead6cb52672e4d4bcf07c1b24c011b1dc9fd",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "3a28781d4dba904e280ebda8a954f5445794f816b96ab3fbc8fe74ddad5edc67",
+      "capability.yaml": "211cfe4c122b38fc0f0b335b441da099e6618b53215d95def9f92338e91c0095",
+      ".github/CODEOWNERS": "2c055e1ac96b54b17f73411703bee1b915cc321cc477cf17c1e61259b552dea8"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-design",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "57e3e5a094f7b83ecf7b960fd676fa145ee460e8",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/python-ci.yml": "0624a3f8cffb698cbf1156f0088c09d711687416aab86eb4b592447d51b93b91",
+      ".github/workflows/ros-ci.yml": "127e9ec9b8ffdb882e0a58f3cd8d6203139f8a07741e388a4acfea05ddd56878",
+      ".github/workflows/ci.yml": "9202716d74238590c2c35c1499ca1798fc5b78cb6666fb9c0c2cf041c75d8f05",
+      ".github/workflows/studio-ci.yml": "27eb1d70b914edc0500b6cfb30bc077abe8124a273be5df74db3601eeac596b9"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-devices",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "1013f5b0c5cf8a98ee76c94f48d1ec64bba33529",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "90e3814042abddd0ad095c6dfbb72b21e0ff441c12883b9382046adba11ecc44",
+      "capability.yaml": "30b1da8d87e634c0790deb0991c6e94a8017ea608152a33deaee37dbd43a1d24",
+      ".github/CODEOWNERS": "eecdb3742721224d2ea284aafc7ff1ead3d25a5c0d1cc447c14a04cca6d644e0"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-interfaces",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "496e2f1c08406062002f67a609ef67a5da090977",
+    "dirty": false,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "3e249f411ee6da81147e8d8c83d2d2349436ad8b64429976175da939dd44e234",
+      "interface_manifest.json": "570f81ca9bc4613f32c72590ab5edeb3fe1bf1a68040c6feb4284f9c75dcef75",
+      ".github/CODEOWNERS": "6af88b95353d322ed414e00e5746561444a497306b8d21eeb9c16ac0be1d6482"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-learning",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "5a60e135fbd58c782f7762f521c7d82b87e4fa04",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "3647a1af5806d494b06aefec34c4600abc854b6d56f6095e2fd0c5979e2bb395",
+      "capability.yaml": "8489a4096292fbbe70aa797c01e12d766415eb7423bf7cbbf9473357082db755",
+      ".github/CODEOWNERS": "059b605f5881fa2ff2645fac5c1029cbf6a44dc482eaad1de9c33fce1e47b1f8",
+      "runs/historical-experience-utilization/HXE-E04-20261203/HXE_E04_PROTOCOL.json": "5e91fc8fb5f56fc9337b10052dfb7b9bd9ec92164826f4ef5b9217b6cd542b5c",
+      "runs/historical-experience-utilization/HXE-E06-20261203/THIRD_SESSION_PROTOCOL.md": "fbbb6ade731af3598330b65fe009cf03b219a60675be1e028965ef37350f970e",
+      "runs/historical-experience-utilization/HXE-E02-20261203/HXE_E02_PROTOCOL.json": "e6c5500afacc19e410180dff4ecdd505b68273313b3e34e09d3444dfda7e242d",
+      "runs/historical-experience-utilization/HXE-20261203/HXE_E01_PROTOCOL.json": "dc536e1ec3f93417ca116b4b6ffd96a2175abd1f517f0988485fa3e75c6c053e",
+      "runs/historical-experience-utilization/HXE-E03-20261203/HXE_E03_PROTOCOL.json": "642e537a0a8174c91b3460ea0cfb3cb798681867c2f354b750e8458313221860",
+      "runs/historical-experience-utilization/HXE-E05-20261203/HXE_E05_PROTOCOL.json": "567b4527858ecc6c30ad99c4db8015fb0e91bd754efdd8998dec45bfe03e832b"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-manipulation",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "8cb3fe3c152ea08604665a355aa6224c155ddc2c",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/python-ci.yml": "0624a3f8cffb698cbf1156f0088c09d711687416aab86eb4b592447d51b93b91",
+      ".github/workflows/ros-ci.yml": "127e9ec9b8ffdb882e0a58f3cd8d6203139f8a07741e388a4acfea05ddd56878",
+      ".github/workflows/ci.yml": "9202716d74238590c2c35c1499ca1798fc5b78cb6666fb9c0c2cf041c75d8f05",
+      ".github/workflows/studio-ci.yml": "27eb1d70b914edc0500b6cfb30bc077abe8124a273be5df74db3601eeac596b9"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-mobile",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "dbefe19a3a7999736797381301c4b28c75bf0a46",
+    "dirty": false,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "3dc464f303055a1ff627aa51c42d42906e993bc7675ec8b9a8c5bf4db0c47530",
+      "capability.yaml": "359837f7acc53162bd0b97773c1e51130c604d495c6d021c4d1ec213fac4f827"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-ops",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "4b36fef9f8aa68108487ed4e8b75834813c72d12",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "418f76cc5ab93bc69a82e7dafcd29981ad7dfa40232ed7f6536525eb0c055d9c",
+      "capability.yaml": "c7e7cb14a7885b1587b0fbfe1a276b226c81a276c2584fcfe488a1b4f77efa36",
+      ".github/CODEOWNERS": "45e5371b77997b62c8ca2ff9ceb0ef2d9059fad3102c94d293210ac51b0e14c3"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-perception",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "cc6794199da2a054da2480723c5ef4ef60fd59e6",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "0e34f8a596f3175cc0d8b5d967d031bd88fda8d800c3f1ac1206307495cadcc2",
+      "capability.yaml": "18841d58bfc2ed712879380face88f232e53a555cd09a429bc438236db8a2378",
+      ".github/CODEOWNERS": "cf97aa8c0f8a3886486e1a4b1c1629f8d5f1fbb0b4f22a3ddde3722ecf4dc658"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-research",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "8de7942526e246be8f77165645b6959ba8543cfc",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      "AGENTS.md": "6b3890181143f72c3173bec456441b39665952d3715359bc46338805f799ebf8",
+      ".github/workflows/ci.yml": "a1a304478b3c4a61f2004cf6034ec54f2fdce934eca32dcbe43cbf4eb4d41d1f"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-scenarios",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "30e8e7f89b312d593addfe52351cda038db9dd28",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "505bafb54e2b362d98c74e1fe8da0faf8b51e31cf29b7ef731c61e47be97a365",
+      "capability.yaml": "62be7171674ae0f1f6a6e33ba4e2b18099ceb3118ceb2a691699954ce0da18b0",
+      ".github/CODEOWNERS": "89c355d6c67d7a1496ebef4e3b6a5df44c659b2360b3ac589bccf152f23cdec5"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-simulation",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "b7d2eb723dd05696a5706e7504a49b7c20d79092",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "419604da15dfdfa657b446c3c3f4981531201ad2bd052239fe4d7281b93c077e",
+      "capability.yaml": "c979953e622f238437b42bfefd73aa7b18cd18164923f8a23471affe79a99a99",
+      ".github/CODEOWNERS": "49bdd7d1b8c95b31340d82d0766655e15f1c14b36992882c616a4d23ac483920"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-skills",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "1875c73475b5f87bad96e57cd10804dffc3791f3",
+    "dirty": false,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "43add502e320c26f82680c02b0d4b88e1c3c4e1e4ce7ad40b7e5702d15db519f",
+      "capability.yaml": "badce66dd4234c06810939729d5220d74b222a780245110fe6c2c8b85f3d43ac",
+      ".github/CODEOWNERS": "28bc4cb76bac0cb2d95f58463186e24a53160060ae67e233f04232498a78d3ba"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-studio",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "bf618de60ee259e069ecc44ec8375ea4f7f4181e",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "bbdc70b99776d50d9aa5aaa826c56e249db118ae00130a522070283bdeb5f6f4",
+      "capability.yaml": "d1f3b310956f79b250d6894c3dbe7b842776c310d68afda07e15183f03c97b0f",
+      ".github/CODEOWNERS": "f42f7ca7f8d70eca4c6e62c3bcbdc8d13cd5cc9c9b199c4264fa817c1f46f8c7"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-system",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "a2282f4029d63ab6b7a7054cbb2f1d1bd92ecb60",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "f0409db8a72fefa243591eda192d336239567032d194358e83d54c59548d147e",
+      ".github/CODEOWNERS": "e0672cf7b6b6ef7afbb41938c5feb9a0e64ea97da3296fa8ac6780bb2d7bb324"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "jcheng-teleop",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "444573b133283168f7bf5c55aa359546d4abdc4f",
+    "dirty": false,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      ".github/workflows/ci.yml": "e700f8f11c9f99fb01cad75206c45101a7ca779a178c3cf9e7d7e1053b95fc32",
+      "capability.yaml": "646c4990a1006d543941b5ae6f2abe7f0e2a21be663c2935b5ed2f094708b31f",
+      ".github/CODEOWNERS": "fe092671a06f0a109162c612cc2df7b98d12548b30b1a35f07db338bd7626fa2"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  },
+  {
+    "repo": "ess-base-ops",
+    "source": "local git",
+    "observed_at": "2026-12-13T09:41:03Z",
+    "head": "2fc4e9ca1cdda7188d49e134fb472b6f8716b108",
+    "dirty": true,
+    "remote_status": "unknown",
+    "owner": "unknown",
+    "capabilities": {
+      "AGENTS.md": "7ac5ff20d40c55f411b81fd548f61114e2725010811510480eea7b6098248b5d",
+      ".github/workflows/ci.yml": "418f76cc5ab93bc69a82e7dafcd29981ad7dfa40232ed7f6536525eb0c055d9c",
+      ".github/workflows/eng-weekly-report.yml": "8c3aabc97e3b3b6b05155a7151c772ecaf41736e1f9f8c2771143de6bb11793d",
+      ".github/workflows/quality-gate-advisory.yml": "60baba976208254e05616745f1cb7bc15a1ca65858fdef6b0afb353e2ac97aa4",
+      "capability.yaml": "974cbd011cbffb25516ce3f61236bf4bbd278fc9868026be1e97474b0857e314",
+      ".github/CODEOWNERS": "45e5371b77997b62c8ca2ff9ceb0ef2d9059fad3102c94d293210ac51b0e14c3"
+    },
+    "limitations": [
+      "read-only metadata, no remote or execution claim"
+    ]
+  }
+]

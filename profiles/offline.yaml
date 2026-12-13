@@ -1,0 +1,8 @@
+{
+  "profile": "offline",
+  "allow": [
+    "repo.read",
+    "offline.check",
+    "workspace.write"
+  ]
+}

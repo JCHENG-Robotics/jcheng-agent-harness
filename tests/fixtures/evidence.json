@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "evidence_id": "E-DEMO-02",
+  "task_id": "T-DEMO-001",
+  "freeze_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "candidate_commit": "2222222222222222222222222222222222222222",
+  "check_id": "manifest.reject-duplicates",
+  "target": "candidate",
+  "mode": "offline",
+  "attempt": 1,
+  "issuer": "verifier:offline-demo",
+  "environment": {"os": "linux", "python": "3.11.9", "network": "disabled"},
+  "started_at": "2026-12-13T01:00:00Z",
+  "finished_at": "2026-12-13T01:00:01Z",
+  "result": "pass",
+  "exit_code": 0,
+  "attachments": [{"path": "logs/check.json", "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}],
+  "limitations": ["synthetic fixture"]
+}

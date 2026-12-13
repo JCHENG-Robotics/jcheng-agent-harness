@@ -1,0 +1,116 @@
+{
+  "jah.scope": {
+    "case": "scope",
+    "argv": [],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "host",
+    "targets": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  "jah.contract": {
+    "case": "contract",
+    "argv": [],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "host",
+    "targets": [
+      "baseline",
+      "candidate"
+    ]
+  },
+  "manifest.reject-duplicates": {
+    "case": "duplicate",
+    "argv": [
+      "/usr/bin/python3",
+      "-IB",
+      "/check.py",
+      "duplicate"
+    ],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "offline-only",
+    "targets": [
+      "baseline",
+      "candidate"
+    ],
+    "fixture_sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+  },
+  "manifest.accept-valid": {
+    "case": "valid",
+    "argv": [
+      "/usr/bin/python3",
+      "-IB",
+      "/check.py",
+      "valid"
+    ],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "offline-only",
+    "targets": [
+      "baseline",
+      "candidate"
+    ],
+    "fixture_sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+  },
+  "learning.reject-bool": {
+    "case": "boolean",
+    "argv": [
+      "/usr/bin/python3",
+      "-IB",
+      "/check.py",
+      "boolean"
+    ],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "offline-only",
+    "targets": [
+      "baseline",
+      "candidate"
+    ],
+    "fixture_sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+  },
+  "learning.accept-valid": {
+    "case": "valid",
+    "argv": [
+      "/usr/bin/python3",
+      "-IB",
+      "/check.py",
+      "valid"
+    ],
+    "cwd": "/work",
+    "timeout": 4,
+    "output_limit": 32768,
+    "trust": "offline-only",
+    "targets": [
+      "baseline",
+      "candidate"
+    ],
+    "fixture_sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+  },
+  "learning.regression": {
+    "case": "pytest",
+    "argv": [
+      "/usr/bin/python3",
+      "-IB",
+      "/check.py",
+      "pytest"
+    ],
+    "cwd": "/work",
+    "timeout": 20,
+    "output_limit": 32768,
+    "trust": "offline-only",
+    "targets": [
+      "baseline",
+      "candidate"
+    ],
+    "fixture_sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+  }
+}

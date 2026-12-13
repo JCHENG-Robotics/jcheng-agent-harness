@@ -1,0 +1,165 @@
+{
+  "id": "control-review",
+  "version": "1.0",
+  "steps": [
+    {
+      "id": "audit",
+      "needs": [],
+      "skill": "jah-baseline",
+      "required_capabilities": [
+        "repo.read"
+      ],
+      "inputs": [
+        "task"
+      ],
+      "outputs": [
+        "audit.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": false,
+      "idempotent": true
+    },
+    {
+      "id": "freeze",
+      "needs": [
+        "audit"
+      ],
+      "skill": "jah-control-review",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "audit.receipt"
+      ],
+      "outputs": [
+        "freeze.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": true,
+      "idempotent": false
+    },
+    {
+      "id": "reproduce-base",
+      "needs": [
+        "freeze"
+      ],
+      "skill": "jah-verify",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "freeze.receipt"
+      ],
+      "outputs": [
+        "reproduce-base.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": false,
+      "idempotent": true
+    },
+    {
+      "id": "verify-candidate",
+      "needs": [
+        "reproduce-base"
+      ],
+      "skill": "jah-verify",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "reproduce-base.receipt"
+      ],
+      "outputs": [
+        "verify-candidate.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": false,
+      "idempotent": true
+    },
+    {
+      "id": "independent-review",
+      "needs": [
+        "verify-candidate"
+      ],
+      "skill": "jah-independent-review",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "verify-candidate.receipt"
+      ],
+      "outputs": [
+        "independent-review.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": true,
+      "idempotent": false
+    },
+    {
+      "id": "verdict",
+      "needs": [
+        "independent-review"
+      ],
+      "skill": "jah-evidence",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "independent-review.receipt"
+      ],
+      "outputs": [
+        "verdict.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": true,
+      "idempotent": false
+    },
+    {
+      "id": "reflect",
+      "needs": [
+        "verdict"
+      ],
+      "skill": "jah-knowledge",
+      "required_capabilities": [
+        "offline.check"
+      ],
+      "inputs": [
+        "verdict.receipt"
+      ],
+      "outputs": [
+        "reflect.receipt"
+      ],
+      "checks": [
+        "jah.contract"
+      ],
+      "on_block": "record-and-stop",
+      "rollback": "retain receipt",
+      "manual": false,
+      "idempotent": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "profile": "read-only",
+  "allow": [
+    "repo.read",
+    "offline.check"
+  ]
+}

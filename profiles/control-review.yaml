@@ -1,0 +1,7 @@
+{
+  "profile": "control-review",
+  "allow": [
+    "repo.read",
+    "offline.check"
+  ]
+}

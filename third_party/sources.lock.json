@@ -1,0 +1,252 @@
+[
+  {
+    "origin": "https://github.com/poteto/brainmaxxing",
+    "commit": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "path": ".agents/skills/reflect/SKILL.md",
+    "content_sha256": "9489b1126ea89214a0fc293cd7608294fd083d38c48db38364f4bc001b44e6c7",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/brainmaxxing",
+    "commit": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "path": ".claude/hooks/auto-index-brain.sh",
+    "content_sha256": "280e95f9518fcb7506e470392354a0c1e42389291db138f74110fbb765d87322",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/brainmaxxing",
+    "commit": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "path": "LICENSE",
+    "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/brainmaxxing",
+    "commit": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "path": "README.md",
+    "content_sha256": "bf2f3f0b2c039c9322456aaa37292da03938745512e4f831ef17b1837121fc7c",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/openai/codex",
+    "commit": "dbc9facb61446af1dcf7e281eb70604a069455a6",
+    "path": "LICENSE",
+    "content_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "license": "Apache-2.0",
+    "license_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/openai/codex",
+    "commit": "dbc9facb61446af1dcf7e281eb70604a069455a6",
+    "path": "NOTICE",
+    "content_sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915",
+    "license": "Apache-2.0",
+    "license_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/openai/codex",
+    "commit": "dbc9facb61446af1dcf7e281eb70604a069455a6",
+    "path": "README.md",
+    "content_sha256": "ba4e1f69ff48386e72a9c5e1edaf76aad64a475c2d51af79ccba6d1128261ba7",
+    "license": "Apache-2.0",
+    "license_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/openai/codex",
+    "commit": "dbc9facb61446af1dcf7e281eb70604a069455a6",
+    "path": "codex-rs/core/src/agents_md.rs",
+    "content_sha256": "a1f23d670edd617bc24862d52f06d4fa0f64a010ef2a640546863f7d36dba769",
+    "license": "Apache-2.0",
+    "license_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/openai/codex",
+    "commit": "dbc9facb61446af1dcf7e281eb70604a069455a6",
+    "path": "codex-rs/ext/skills/src/loader/discovery.rs",
+    "content_sha256": "2bfcb448ab01bce5a0e7dc63ea59914ce283a467852d00eb02a484bf4e8c57c2",
+    "license": "Apache-2.0",
+    "license_sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/how",
+    "commit": "b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+    "path": "LICENSE",
+    "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/how",
+    "commit": "b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+    "path": "README.md",
+    "content_sha256": "20b8f56abf7c5e30b337dc632233b99397c69202c95a6ed61f1a2a1ee0fd57f3",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/how",
+    "commit": "b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+    "path": "skills/how/SKILL.md",
+    "content_sha256": "2dd4d2818db0667cb5c34d35aeb515079bc8489390c03aafa7b3fb201ca1264c",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/noodle",
+    "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+    "path": "LICENSE",
+    "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/noodle",
+    "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+    "path": "README.md",
+    "content_sha256": "40501a84240f1aab9743fcb8e6d2404cc4a58eb0f4c8af75984cbfcb7fc5bbad",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/noodle",
+    "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+    "path": "internal/dispatch/dispatch.go",
+    "content_sha256": "38add7fb9dfe23cd998ca3a2185c44ff4adf57fe12af6ec2d02e39c4234d4c62",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/noodle",
+    "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+    "path": "loop/canonical_checkpoint.go",
+    "content_sha256": "97d710fc9d260efa8b6f08d0e117ec5cec680ff03b28487ec521eb2867220a80",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/LICENSE",
+    "content_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/README.md",
+    "content_sha256": "d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/skills/benchmark-checklist/SKILL.md",
+    "content_sha256": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/skills/create-formal-verification-skill/SKILL.md",
+    "content_sha256": "30ef0ac27612ecd16fdc081112113221d673053cef3f8603db11932193861211",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/skills/create-verification-skill/SKILL.md",
+    "content_sha256": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/skills/poteto-mode/SKILL.md",
+    "content_sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/cursor/plugins",
+    "commit": "67f6abcbeaa4b549c30f7fd7074424b3f747dcab",
+    "path": "pstack/skills/principle-boundary-discipline/SKILL.md",
+    "content_sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+    "license": "MIT",
+    "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/verification-skill-example",
+    "commit": "d5abe70d0d8c671672b6cef4069363f26c488feb",
+    "path": ".cursor/skills/verify-atlas/SKILL.md",
+    "content_sha256": "d1d939e742f3b5c2278320ff49e02ebc4c137a9ad986dbc9db4c703c1e8d6406",
+    "license": "unknown",
+    "license_sha256": null,
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  },
+  {
+    "origin": "https://github.com/poteto/verification-skill-example",
+    "commit": "d5abe70d0d8c671672b6cef4069363f26c488feb",
+    "path": "README.md",
+    "content_sha256": "81730139c215401e3bbd3e8a251235f3885e8da0121c3f1511f1e6d28456d746",
+    "license": "unknown",
+    "license_sha256": null,
+    "usage": "reference-only",
+    "reviewer": "codex-local-readonly"
+  }
+]

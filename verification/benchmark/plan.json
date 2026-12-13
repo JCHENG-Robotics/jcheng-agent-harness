@@ -1,0 +1,1 @@
+{"version":"1.0","workload":"sha256 of canonical 256-integer fixture","seed":42,"batch":15,"warmup":10,"repeats":41,"direction":"lower","max_mad_percent":25,"tolerance_percent":45}

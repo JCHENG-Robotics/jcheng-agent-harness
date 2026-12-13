@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "release": "1.0.0",
+  "source_commit": "3333333333333333333333333333333333333333",
+  "bundle_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "contracts_major": 1,
+  "compatibility": {"python_min": "3.11", "adapter": "codex-v1"}
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jah:evidence:1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "task_id",
+    "candidate_commit",
+    "freeze_digest",
+    "check_id",
+    "target",
+    "mode",
+    "attempt",
+    "issuer",
+    "environment",
+    "started_at",
+    "finished_at",
+    "result",
+    "exit_code",
+    "attachments",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+    },
+    "task_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "candidate_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "maxLength": 40
+    },
+    "freeze_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "check_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+    },
+    "target": {
+      "enum": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "offline",
+        "simulation",
+        "replay",
+        "hardware"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "python",
+        "network"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "os": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+        },
+        "python": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,95}$"
+        },
+        "network": {
+          "enum": [
+            "disabled"
+          ]
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "utc"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "utc"
+    },
+    "result": {
+      "enum": [
+        "pass",
+        "fail",
+        "blocked"
+      ]
+    },
+    "exit_code": {
+      "type": "integer",
+      "minimum": -255,
+      "maximum": 255
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S",
+            "format": "relative"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          }
+        }
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1024,
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 0,
+      "maxItems": 256
+    }
+  }
+}

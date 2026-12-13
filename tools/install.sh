@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+: "${1:?fresh venv path}" "${2:?offline wheelhouse}"
+test ! -e "$1" || { echo "existing environment" >&2; exit 3; }
+unset PYTHONPATH
+export PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1 SOURCE_DATE_EPOCH=1704067200
+python3 -m venv "$1"
+py="$1/bin/python"
+"$py" -m pip install -q --no-index --find-links "$2" --require-hashes -r requirements.lock
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+cp -r pyproject.toml src "$stage/"
+mkdir -p "$stage/src/jah/resources"
+for d in VERSION policies profiles skills contracts routes playbooks checks integrations verification third_party requirements.lock CHANGELOG.md; do
+  if test -e "$d"; then cp -r "$d" "$stage/src/jah/resources/"; fi
+done
+find "$stage" -name __pycache__ -type d -prune -exec rm -rf -- '{}' +
+"$py" -m pip wheel -q --no-build-isolation --no-deps --wheel-dir "$1" "$stage"
+"$py" -m pip install -q --no-deps "$1"/*.whl
+"$py" -m pip check
+"$1/bin/jah" --help
+"$1/bin/jah" --version
+"$1/bin/jah" doctor
+"$py" -m pip list --format=freeze > "$1/packages.txt"
+sha256sum "$1"/*.whl

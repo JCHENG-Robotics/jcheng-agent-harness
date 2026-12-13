@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv*/
+*.pyc
+*.key
+*.pem
+.pytest_cache/
+.out/
+evidence/*.log
+evidence/??.json
+evidence/local/
+*.whl

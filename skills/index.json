@@ -1,0 +1,137 @@
+{
+  "jah-architecture": {
+    "trigger": "architecture",
+    "body": "bc969873878706f14c04a0893d6e876e228cbdd4997a638de193ac843abf186d",
+    "reference": "e43d9328a67b12ea06d315869a032b35d469980c5f2da231133f19ea795b88a0",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-baseline": {
+    "trigger": "inventory",
+    "body": "49a037ee201fa9e63169fbbff42dda840a72d15ad576071b6ecdd70cda03502d",
+    "reference": "41304092ea2eb8fc04f896d22d222be42683b7e3cc0fc0a40ebc15b162d244b9",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-benchmark": {
+    "trigger": "latency",
+    "body": "8d25b82b005124ca9593bc0cea61f8b0ea1af0d62e1b0105f121c5bb7b924cd2",
+    "reference": "572d5ecc3ef8c015dc3e84e9daf04978b7b35d5c2512d65b6ea1314331fcfbed",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-control-review": {
+    "trigger": "control",
+    "body": "78cc55796a733b0796b754be623b79544266a0c9f8e01f270c151248dae6b570",
+    "reference": "feba133e71d17d006ec1465f557d84ff06eb4db1271490112448f15b0945ab1f",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-data-qc": {
+    "trigger": "dataset",
+    "body": "a3aac84b4f1dcd431e7087e679c60e3c9555aead980164cace941e3c7f05f172",
+    "reference": "2c952bc91d4e7377728bf2190c23d001a22e35eb3abe9ae1925ac286a195df96",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-evidence": {
+    "trigger": "evidence",
+    "body": "d13c39306c69ef082c34c221466b2830c900fdf222631af6bb3270abb7acbc85",
+    "reference": "e64b357ac66399c036fa8bbe6e4aeaebbbb15a6eca595f6867e82a26d73e5d6f",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-formal": {
+    "trigger": "invariants",
+    "body": "61f19c9fd7faed12f8a28f679633a87f3ba3832e1a35cdf2a321c9885168181e",
+    "reference": "f097cc4e276b4dc5b0452d1e4ad4d2e7dca0a25be57176dc9283e3795cfa1818",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-how": {
+    "trigger": "explain",
+    "body": "6d25efe0f620ed5865e967de2ff5cb76dd72a84dcf5ac22ff06f8c67232922be",
+    "reference": "a44d6bb6814d2cf67d10932a7d4725a53a03a7a7996dda1202ff7b8d81de3aee",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-impact": {
+    "trigger": "impact",
+    "body": "b40198ad3173b5ecccdf05517f7c37291e5313c293c934335b1d5a3cee63ee77",
+    "reference": "6a5cd51eee6dd9a74a44f64ef66e5f9c64bb112e4050c1f2bfa570559abb7a4a",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-independent-review": {
+    "trigger": "review",
+    "body": "82fb157c45954232442d29b3cff5a5dcb6e96f52691f5d57a56e341caab8d86e",
+    "reference": "946cdd63ed385ba5468e11dba13ae39ef9f99a7268804bb8918e166a1a4427b4",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-knowledge": {
+    "trigger": "retrospective",
+    "body": "4b92e9b4eaffc730e4add693216f4c0829c87a561e77ffcf30c582abfbf3da52",
+    "reference": "58ae66f651f69c85a7ac3991232715d75cc640585f1550d57e15b5aa4d3d77ae",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-release": {
+    "trigger": "delivery",
+    "body": "9383b8ad4f403134f6a723cbbb099858f509fc7a69cd9afa49c12584190e3bce",
+    "reference": "5f7b6dde452fb061df300207369e040f17cfd57422a1ae44341282c7ef03ae19",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-research": {
+    "trigger": "research",
+    "body": "cf85c9a963e1b2df8a9e555bc48ee534d8aaaf2cb6bcb96d42e801afc1fe4687",
+    "reference": "938e36cd65ee76f84e693180d776202fcf5effb40579b8ab3042823efc270172",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-safety-review": {
+    "trigger": "safety",
+    "body": "de83a46921345ffa14d6da6bd461829137c0aa9c043e4d26249faf4a7d833fb7",
+    "reference": "f05566777b32b4979e81a71d69392be61b018c4f23f59af23bbfa1c1571d3ead",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  },
+  "jah-verify": {
+    "trigger": "verification",
+    "body": "ecd3db0c044d54a91833ed55643056875fdb509c2080c6e6ee5db4c7c4ca1f46",
+    "reference": "b7e376d680f13e1c178053e2ea9259f7450e99030f6fb135ac82a5dd4d6b439b",
+    "checks": [
+      "jah.contract",
+      "jah.scope"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "profile": "data-qc",
+  "allow": [
+    "repo.read",
+    "offline.check",
+    "workspace.write"
+  ]
+}

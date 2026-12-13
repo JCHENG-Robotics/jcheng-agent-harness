@@ -1,0 +1,29 @@
+name: jah-replay
+on:
+  workflow_call:
+    inputs:
+      candidate:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  offline-recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check immutable caller head
+        env:
+          REQUESTED: ${{ inputs.candidate }}
+          CURRENT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ && "$REQUESTED" == "$CURRENT" ]]
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.candidate }}
+      - name: Advisory tests only
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes -r requirements.lock
+          PATH="$PWD/.venv/bin:$PATH" make lint test

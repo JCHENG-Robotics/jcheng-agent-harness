@@ -1,0 +1,7 @@
+{
+  "profile": "research",
+  "allow": [
+    "repo.read",
+    "offline.check"
+  ]
+}

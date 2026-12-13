@@ -1,0 +1,120 @@
+[
+  {
+    "id": "R01",
+    "type": "read-only",
+    "profile": "read-only",
+    "playbook": "inspect",
+    "skills": [
+      "jah-baseline",
+      "jah-how",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R02",
+    "type": "bugfix",
+    "profile": "offline",
+    "playbook": "bugfix-offline",
+    "skills": [
+      "jah-baseline",
+      "jah-impact",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R03",
+    "type": "feature",
+    "profile": "offline",
+    "playbook": "interface",
+    "skills": [
+      "jah-baseline",
+      "jah-architecture",
+      "jah-impact",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R04",
+    "type": "refactor",
+    "profile": "offline",
+    "playbook": "interface",
+    "skills": [
+      "jah-baseline",
+      "jah-impact",
+      "jah-architecture",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R05",
+    "type": "data-qc",
+    "profile": "data-qc",
+    "playbook": "data-qc",
+    "skills": [
+      "jah-baseline",
+      "jah-data-qc",
+      "jah-impact",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R06",
+    "type": "research",
+    "profile": "research",
+    "playbook": "research",
+    "skills": [
+      "jah-baseline",
+      "jah-research",
+      "jah-benchmark",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R07",
+    "type": "control-review",
+    "profile": "control-review",
+    "playbook": "control-review",
+    "skills": [
+      "jah-baseline",
+      "jah-control-review",
+      "jah-safety-review",
+      "jah-formal",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  },
+  {
+    "id": "R08",
+    "type": "delivery",
+    "profile": "read-only",
+    "playbook": "delivery",
+    "skills": [
+      "jah-baseline",
+      "jah-release",
+      "jah-verify",
+      "jah-evidence",
+      "jah-independent-review",
+      "jah-knowledge"
+    ]
+  }
+]

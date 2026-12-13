@@ -1,0 +1,24 @@
+{
+  "id": "reproduce-base",
+  "needs": [
+    "freeze"
+  ],
+  "skill": "jah-verify",
+  "required_capabilities": [
+    "repo.read",
+    "offline.check"
+  ],
+  "inputs": [
+    "freeze_record",
+    "base_commit",
+    "fixture_manifest"
+  ],
+  "outputs": [
+    "baseline_evidence"
+  ],
+  "checks": [
+    "manifest.reject-duplicates"
+  ],
+  "on_block": "record-and-stop",
+  "rollback": "discard-isolated-scratch"
+}

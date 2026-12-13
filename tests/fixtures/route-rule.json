@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "id": "offline-bugfix",
+      "match": {
+        "task_type": "bugfix",
+        "profile": "offline"
+      },
+      "required_capabilities": [
+        "repo.read",
+        "workspace.write",
+        "offline.check"
+      ],
+      "playbook": "bugfix-offline",
+      "skills": [
+        "jah-baseline",
+        "jah-verify",
+        "jah-evidence"
+      ],
+      "mandatory_checks": [
+        "jah.scope",
+        "jah.contract"
+      ]
+    }
+  ]
+}

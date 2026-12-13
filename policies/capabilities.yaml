@@ -1,0 +1,17 @@
+{
+  "permit": [
+    "repo.read",
+    "offline.check",
+    "workspace.write"
+  ],
+  "deny": [
+    "hardware.connect",
+    "motion.enable",
+    "remote.write",
+    "external.send",
+    "private.read",
+    "standard.modify",
+    "tools.download",
+    "public.fetch"
+  ]
+}

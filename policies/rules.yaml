@@ -1,0 +1,114 @@
+[
+  {
+    "id": "P01",
+    "name": "verification",
+    "owner": "verifier",
+    "level": "L1",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "check-receipts",
+    "capability": "offline.check",
+    "enforcement": "verdict"
+  },
+  {
+    "id": "P02",
+    "name": "hardware",
+    "owner": "system",
+    "level": "L0",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "sandbox",
+    "capability": "hardware.connect",
+    "enforcement": "sandbox"
+  },
+  {
+    "id": "P03",
+    "name": "integrity",
+    "owner": "research",
+    "level": "L0",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "frozen-manifest",
+    "capability": "standard.modify",
+    "enforcement": "freeze"
+  },
+  {
+    "id": "P04",
+    "name": "architecture",
+    "owner": "interfaces",
+    "level": "L1",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "compatibility",
+    "capability": "repo.read",
+    "enforcement": "scope"
+  },
+  {
+    "id": "P05",
+    "name": "export",
+    "owner": "governance",
+    "level": "L0",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "redaction",
+    "capability": "external.send",
+    "enforcement": "sandbox"
+  },
+  {
+    "id": "P06",
+    "name": "release",
+    "owner": "owner",
+    "level": "L0",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "independent-review",
+    "capability": "remote.write",
+    "enforcement": "verdict"
+  },
+  {
+    "id": "P07",
+    "name": "guidance",
+    "owner": "maintainer",
+    "level": "L2",
+    "profiles": [
+      "offline",
+      "read-only",
+      "control-review",
+      "data-qc",
+      "research"
+    ],
+    "evidence": "dated-deviation",
+    "capability": "workspace.write",
+    "enforcement": "policy"
+  }
+]

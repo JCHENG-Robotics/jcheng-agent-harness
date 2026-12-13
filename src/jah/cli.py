@@ -1,0 +1,118 @@
+"""One machine-readable result per invocation."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from . import VERSION,ROOT
+from .contracts import load,publish,validate
+from .audit import inventory
+from .router import route
+from .freeze import release_hash,freeze
+from .trust import init
+from .evidence import produce,inspect
+from .verdict import decide,review
+from .integration import plan,apply,rollback,check_lock
+from .skills import catalog,prepare
+from .adapters.activity import reference
+
+COMMANDS={
+ "domain":"kind input repo?",
+ "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
+ "task validate":"task","route":"task","task freeze":"task out previous?",
+ "verify":"freeze candidate out repo?", "evidence validate":"bundle",
+ "review replay":"freeze candidate out repo?", "review record":"bundle replay out",
+ "review validate":"review bundle replay?", "verdict":"freeze candidate bundle review replay? repo?",
+ "integrate plan":"repo bundle out?", "integrate apply":"repo bundle plan receipt?",
+ "integrate rollback":"repo receipt","skill":"name task"}
+
+def parser():
+    root=argparse.ArgumentParser(prog="jah")
+    root.add_argument("--version",action="version",version=VERSION)
+    groups={"":root.add_subparsers(required=True)}
+    for cmd,fields in COMMANDS.items():
+        prefix,_,name=cmd.rpartition(" ")
+        if prefix not in groups:
+            groups[prefix]=groups[""].add_parser(prefix).add_subparsers(required=True)
+        sub=groups[prefix].add_parser(name)
+        sub.set_defaults(cmd=cmd)
+        for field in fields.split():
+            if field.endswith("!"):
+                sub.add_argument("--"+field[:-1],action="store_true")
+            else:
+                sub.add_argument("--"+field.rstrip("?"),required=not field.endswith("?"),
+                     default="." if field=="repo?" else None)
+        sub.add_argument("--format",choices=["text","json"],default="json")
+    return root
+
+def dispatch(a):
+    cmd=a.cmd
+    if cmd=="domain":
+        from .domains import run
+        return run(a.kind,load(a.input),a.repo)
+    if cmd=="init-local":
+        return init(a.out)
+    if cmd=="doctor":
+        lock=Path(a.repo)/".jah/lock.json"
+        return {"version":VERSION,"repo":str(Path(a.repo).resolve(strict=True)),
+             "lock":check_lock(load(lock)) if lock.exists() else "unmanaged",
+             "bundle_sha256":release_hash(),"skills":len(catalog()),"activity":reference(),
+             "sandbox":Path("/usr/bin/bwrap").is_file(),"python":sys.version.split()[0]}
+    if cmd=="audit":
+        if a.online:
+            raise PermissionError("offline profile")
+        result=inventory(a.repo)
+        publish(a.out,result)
+        return result
+    if cmd=="task validate":
+        return {"valid":True,"task_id":validate("task",load(a.task))["task_id"]}
+    if cmd=="route":
+        return route(load(a.task))
+    if cmd=="skill":
+        return prepare(a.name,load(a.task))
+    if cmd=="task freeze":
+        return freeze(load(a.task),a.out,a.previous)
+    if cmd in ("verify","review replay"):
+        return produce(a.repo,load(a.freeze),a.candidate,a.out,"verifier" if cmd=="verify" else "reviewer")
+    if cmd=="evidence validate":
+        return inspect(a.bundle)
+    if cmd=="review record":
+        return review(a.bundle,a.replay,out=a.out)
+    if cmd=="review validate":
+        return review(a.bundle,a.replay or a.bundle+".replay",review_file=a.review)
+    if cmd=="verdict":
+        return decide(a.repo,load(a.freeze),a.candidate,a.bundle,a.replay or a.bundle+".replay",a.review)
+    if cmd=="integrate plan":
+        result=plan(a.repo,a.bundle)
+        if a.out:
+            publish(a.out,result)
+            return {"changes":list(result["patch"])}
+        return result
+    if cmd=="integrate apply":
+        return apply(a.repo,a.bundle,load(a.plan),a.receipt or a.plan+".receipt")
+    if cmd=="integrate rollback":
+        return rollback(a.repo,a.receipt)
+    raise ValueError("unknown command")
+
+def main(argv=None):
+    try:
+        a=parser().parse_args(argv)
+    except SystemExit as error:
+        if error.code!=2:
+            raise
+        print(json.dumps({"status":"blocked","reason":"invalid arguments"}))
+        return 2
+    try:
+        result=dispatch(a)
+        state=result.get("decision") or result.get("status") or result.get("checks")
+        code={"deny":3,"rejected":4,"blocked":5,"needs_input":5}.get(state,0) if isinstance(state,str) else 0
+    except (ValueError,KeyError,TypeError,PermissionError,OSError,subprocess.SubprocessError) as exc:
+        code=(3 if isinstance(exc,PermissionError) else 5 if isinstance(exc,FileNotFoundError) else
+              6 if isinstance(exc,(OSError,subprocess.SubprocessError)) else 2)
+        reason=str(exc) if type(exc) in (ValueError,PermissionError) else type(exc).__name__
+        result={"status":"blocked","reason":reason}
+        print(reason,file=sys.stderr)
+        if a.cmd=="verdict":
+            code=5
+    print(json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2 if a.format=="text" else None))
+    return code
