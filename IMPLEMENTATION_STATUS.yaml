@@ -1,0 +1,283 @@
+{
+  "spec_sha256": "77a200d9bac0b00c2157e5c7c497c0d2292ee2879d1c33da5706dba02fc76058",
+  "task_id": "TASK-20261213T093839Z-f0822c",
+  "run_id": "run-20261213T093900Z-f6eaee8b",
+  "phases": {
+    "00": {
+      "name": "现状与复用审计",
+      "state": "VERIFIED",
+      "receipt": "evidence/00.json",
+      "limitations": "Local inventory and pytest only. Remote and owner authority unknown.",
+      "requirements": [
+        "A01"
+      ],
+      "observed": "evidence/00-094103.613702.log",
+      "at": "2026-12-13T09:41:03.613702+00:00"
+    },
+    "01": {
+      "name": "上游参考、取舍与许可证",
+      "state": "VERIFIED",
+      "receipt": "evidence/01.json",
+      "limitations": "",
+      "requirements": [
+        "A02"
+      ],
+      "observed": "evidence/01-094150.855254.log",
+      "at": "2026-12-13T09:41:50.855254+00:00"
+    },
+    "02": {
+      "name": "初始化中央仓与工具链",
+      "state": "VERIFIED",
+      "receipt": "evidence/02.json",
+      "limitations": "",
+      "requirements": [
+        "A02",
+        "A03"
+      ],
+      "observed": "evidence/02-094231.097646.log",
+      "at": "2026-12-13T09:42:31.097646+00:00"
+    },
+    "03": {
+      "name": "策略和能力映射",
+      "state": "VERIFIED",
+      "receipt": "evidence/03.json",
+      "limitations": "",
+      "requirements": [
+        "A04"
+      ],
+      "observed": "evidence/03-094301.036215.log",
+      "at": "2026-12-13T09:43:01.036215+00:00"
+    },
+    "04": {
+      "name": "契约与状态机",
+      "state": "VERIFIED",
+      "receipt": "evidence/04.json",
+      "limitations": "",
+      "requirements": [
+        "A05"
+      ],
+      "observed": "evidence/04-094353.548829.log",
+      "at": "2026-12-13T09:43:53.548829+00:00"
+    },
+    "05": {
+      "name": "Router 与可解释规则",
+      "state": "VERIFIED",
+      "receipt": "evidence/05.json",
+      "limitations": "",
+      "requirements": [
+        "A06"
+      ],
+      "observed": "evidence/05-094419.971463.log",
+      "at": "2026-12-13T09:44:19.971463+00:00"
+    },
+    "06": {
+      "name": "Skills",
+      "state": "VERIFIED",
+      "receipt": "evidence/06.json",
+      "limitations": "",
+      "requirements": [
+        "A06"
+      ],
+      "observed": "evidence/06-094439.981219.log",
+      "at": "2026-12-13T09:44:39.981219+00:00"
+    },
+    "07": {
+      "name": "Playbooks",
+      "state": "VERIFIED",
+      "receipt": "evidence/07.json",
+      "limitations": "",
+      "requirements": [
+        "A06"
+      ],
+      "observed": "evidence/07-094459.710295.log",
+      "at": "2026-12-13T09:44:59.710295+00:00"
+    },
+    "08": {
+      "name": "CLI",
+      "state": "VERIFIED",
+      "receipt": "evidence/08.json",
+      "limitations": "",
+      "requirements": [
+        "A03"
+      ],
+      "observed": "evidence/08-094740.259515.log",
+      "at": "2026-12-13T09:47:40.259515+00:00"
+    },
+    "09": {
+      "name": "确定性验证",
+      "state": "VERIFIED",
+      "receipt": "evidence/09.json",
+      "limitations": "",
+      "requirements": [
+        "A07"
+      ],
+      "observed": "evidence/09-094806.039707.log",
+      "at": "2026-12-13T09:48:06.039707+00:00"
+    },
+    "10": {
+      "name": "证据封包",
+      "state": "VERIFIED",
+      "receipt": "evidence/10.json",
+      "limitations": "Local tamper detection only. No production issuer, external trust or shared export.",
+      "requirements": [
+        "A05",
+        "A08"
+      ],
+      "observed": "evidence/10-094819.810147.log",
+      "at": "2026-12-13T09:48:19.810147+00:00"
+    },
+    "11": {
+      "name": "独立复验与审查",
+      "state": "BLOCKED",
+      "receipt": "evidence/11.json",
+      "limitations": "Pending externally controlled reviewer identity, protected roots and actual replay receipt.",
+      "requirements": [
+        "A07",
+        "A08"
+      ],
+      "observed": "evidence/11-094830.800088.log",
+      "at": "2026-12-13T09:48:30.800088+00:00"
+    },
+    "12": {
+      "name": "形式化验证",
+      "state": "VERIFIED",
+      "receipt": "evidence/12.json",
+      "limitations": "",
+      "requirements": [
+        "A09"
+      ],
+      "observed": "evidence/12-094855.476541.log",
+      "at": "2026-12-13T09:48:55.476541+00:00"
+    },
+    "13": {
+      "name": "机器人安全与实时控制复核",
+      "state": "BLOCKED",
+      "receipt": "evidence/13.json",
+      "limitations": "Constructed fault tests passed. No owner-approved simulator stop semantics or hardware qualification.",
+      "requirements": [
+        "A04",
+        "A10"
+      ],
+      "observed": "evidence/13-094916.680585.log",
+      "at": "2026-12-13T09:49:16.680585+00:00"
+    },
+    "14": {
+      "name": "性能基准",
+      "state": "VERIFIED",
+      "receipt": "evidence/14.json",
+      "limitations": "",
+      "requirements": [
+        "A11"
+      ],
+      "observed": "evidence/14-094933.027516.log",
+      "at": "2026-12-13T09:49:33.027516+00:00"
+    },
+    "15": {
+      "name": "机器人数据质量",
+      "state": "VERIFIED",
+      "receipt": "evidence/15.json",
+      "limitations": "Constructed metadata fixtures only. No real data, media or calibration validation.",
+      "requirements": [
+        "A12"
+      ],
+      "observed": "evidence/15-094959.540114.log",
+      "at": "2026-12-13T09:49:59.540114+00:00"
+    },
+    "16": {
+      "name": "研究复现与标准冻结",
+      "state": "VERIFIED",
+      "receipt": "evidence/16.json",
+      "limitations": "Fixture metric replay only. No training or paper result claimed.",
+      "requirements": [
+        "A12"
+      ],
+      "observed": "evidence/16-095011.990010.log",
+      "at": "2026-12-13T09:50:11.990010+00:00"
+    },
+    "17": {
+      "name": "知识沉淀",
+      "state": "PENDING HUMAN APPROVAL",
+      "receipt": "evidence/17.json",
+      "limitations": "No knowledge promotion without protected owner receipt.",
+      "requirements": [
+        "A13"
+      ],
+      "observed": "evidence/17-095025.380856.log",
+      "at": "2026-12-13T09:50:25.380856+00:00"
+    },
+    "18": {
+      "name": "How 源码教学与能力审计",
+      "state": "VERIFIED",
+      "receipt": "evidence/18.json",
+      "limitations": "",
+      "requirements": [
+        "A13"
+      ],
+      "observed": "evidence/18-095055.412636.log",
+      "at": "2026-12-13T09:50:55.412636+00:00"
+    },
+    "19": {
+      "name": "Codex 与模型无关适配",
+      "state": "IMPLEMENTED",
+      "receipt": "evidence/19.json",
+      "limitations": "Codex CLI discovery tested. No desktop or model invocation, implicit selection remains unverified.",
+      "requirements": [
+        "A03",
+        "A14"
+      ],
+      "observed": "evidence/19-095152.225488.log",
+      "at": "2026-12-13T09:51:52.225488+00:00"
+    },
+    "20": {
+      "name": "CI 与供应链",
+      "state": "BLOCKED",
+      "receipt": "evidence/20.json",
+      "limitations": "No protected provider, App binding or authorized remote execution. Local policy fixtures only.",
+      "requirements": [
+        "A04",
+        "A15"
+      ],
+      "observed": "evidence/20-095233.955794.log",
+      "at": "2026-12-13T09:52:33.955794+00:00"
+    },
+    "21": {
+      "name": "真实业务仓试点",
+      "state": "BLOCKED",
+      "receipt": "evidence/21.json",
+      "limitations": "No independent protected reviewer or owner clearance. G1 observations cannot satisfy G3.",
+      "requirements": [
+        "A16"
+      ],
+      "observed": "evidence/21-095713.273500.log",
+      "at": "2026-12-13T09:57:13.273500+00:00"
+    },
+    "22": {
+      "name": "逐仓接入、版本锁定与升级",
+      "state": "BLOCKED",
+      "receipt": "evidence/22.json",
+      "limitations": "G3 unavailable. Local two-version drill only. No ecosystem onboarding, protected signature trust or major migration.",
+      "requirements": [
+        "A16"
+      ],
+      "observed": "evidence/22-095713.939713.log",
+      "at": "2026-12-13T09:57:13.939713+00:00"
+    },
+    "23": {
+      "name": "v1.0 系统验收与发布",
+      "state": "BLOCKED",
+      "receipt": "evidence/23.json",
+      "limitations": "v1 withheld. No independent protected replay, required CI, complete owner gates, official signing, license decision or publication approval.",
+      "requirements": [
+        "A16"
+      ],
+      "observed": "evidence/23-095934.678743.log",
+      "at": "2026-12-13T09:59:34.678743+00:00"
+    }
+  },
+  "candidate": "8ed0e92b18cada4e452cb39597085ba7c523baf5",
+  "preview": "0.1.1",
+  "scope": "local offline only",
+  "system_verdict": "BLOCKED",
+  "hardware": "not_run",
+  "published": false
+}

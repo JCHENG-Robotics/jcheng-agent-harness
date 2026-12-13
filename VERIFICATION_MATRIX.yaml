@@ -1,0 +1,238 @@
+{
+  "A01": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_audit.py"
+    ],
+    "receipts": [
+      "evidence/00.json"
+    ],
+    "limits": [
+      "Local inventory and pytest only. Remote and owner authority unknown."
+    ]
+  },
+  "A02": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tools/upstream.py",
+      "tools/supply.py"
+    ],
+    "receipts": [
+      "evidence/01.json",
+      "evidence/02.json"
+    ],
+    "limits": []
+  },
+  "A03": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_cli.py",
+      "tests/test_adapters.py"
+    ],
+    "receipts": [
+      "evidence/02.json",
+      "evidence/08.json",
+      "evidence/19.json"
+    ],
+    "limits": [
+      "Codex CLI discovery tested. No desktop or model invocation, implicit selection remains unverified."
+    ]
+  },
+  "A04": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_policy.py",
+      "tests/test_runner.py",
+      "tests/test_control.py"
+    ],
+    "receipts": [
+      "evidence/03.json",
+      "evidence/13.json",
+      "evidence/20.json"
+    ],
+    "limits": [
+      "Constructed fault tests passed. No owner-approved simulator stop semantics or hardware qualification.",
+      "No protected provider, App binding or authorized remote execution. Local policy fixtures only."
+    ]
+  },
+  "A05": {
+    "local_status": "IMPLEMENTED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_contracts.py",
+      "tests/test_evidence.py"
+    ],
+    "receipts": [
+      "evidence/04.json",
+      "evidence/10.json"
+    ],
+    "limits": [
+      "Local tamper detection only. No production issuer, external trust or shared export.",
+      "Historical replay uses the matching build. No cross-major migration or protected immutable event store."
+    ]
+  },
+  "A06": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_route.py",
+      "tests/test_skills.py",
+      "tests/test_plan.py"
+    ],
+    "receipts": [
+      "evidence/05.json",
+      "evidence/06.json",
+      "evidence/07.json"
+    ],
+    "limits": []
+  },
+  "A07": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_runner.py",
+      "tests/test_gate_mutations.py"
+    ],
+    "receipts": [
+      "evidence/09.json",
+      "evidence/11.json"
+    ],
+    "limits": [
+      "Pending externally controlled reviewer identity, protected roots and actual replay receipt."
+    ]
+  },
+  "A08": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_review.py",
+      "tests/test_evidence.py"
+    ],
+    "receipts": [
+      "evidence/10.json",
+      "evidence/11.json"
+    ],
+    "limits": [
+      "Local tamper detection only. No production issuer, external trust or shared export.",
+      "Pending externally controlled reviewer identity, protected roots and actual replay receipt."
+    ]
+  },
+  "A09": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_traces.py",
+      "verification/formal/check.py"
+    ],
+    "receipts": [
+      "evidence/12.json"
+    ],
+    "limits": []
+  },
+  "A10": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_control.py"
+    ],
+    "receipts": [
+      "evidence/13.json"
+    ],
+    "limits": [
+      "Constructed fault tests passed. No owner-approved simulator stop semantics or hardware qualification."
+    ]
+  },
+  "A11": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_benchmark.py",
+      "verification/benchmark/run.py"
+    ],
+    "receipts": [
+      "evidence/14.json"
+    ],
+    "limits": []
+  },
+  "A12": {
+    "local_status": "VERIFIED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_qc.py",
+      "tests/test_research.py"
+    ],
+    "receipts": [
+      "evidence/15.json",
+      "evidence/16.json"
+    ],
+    "limits": [
+      "Constructed metadata fixtures only. No real data, media or calibration validation.",
+      "Fixture metric replay only. No training or paper result claimed."
+    ]
+  },
+  "A13": {
+    "local_status": "PENDING HUMAN APPROVAL",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_notes.py",
+      "tests/test_teaching.py"
+    ],
+    "receipts": [
+      "evidence/17.json",
+      "evidence/18.json"
+    ],
+    "limits": [
+      "No knowledge promotion without protected owner receipt."
+    ]
+  },
+  "A14": {
+    "local_status": "IMPLEMENTED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_adapters.py",
+      "tools/codex-smoke.sh"
+    ],
+    "receipts": [
+      "evidence/19.json"
+    ],
+    "limits": [
+      "Codex CLI discovery tested. No desktop or model invocation, implicit selection remains unverified."
+    ]
+  },
+  "A15": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_ci.py"
+    ],
+    "receipts": [
+      "evidence/20.json"
+    ],
+    "limits": [
+      "No protected provider, App binding or authorized remote execution. Local policy fixtures only."
+    ]
+  },
+  "A16": {
+    "local_status": "BLOCKED",
+    "scope": "only the named local checks documented in docs/verification.md",
+    "tests": [
+      "tests/test_integration.py",
+      "tools/check_pilot.py",
+      "tools/version-drill.sh"
+    ],
+    "receipts": [
+      "evidence/21.json",
+      "evidence/22.json",
+      "evidence/23.json"
+    ],
+    "limits": [
+      "No independent protected reviewer or owner clearance. G1 observations cannot satisfy G3.",
+      "G3 unavailable. Local two-version drill only. No ecosystem onboarding, protected signature trust or major migration.",
+      "v1 withheld. No independent protected replay, required CI, complete owner gates, official signing, license decision or publication approval."
+    ]
+  }
+}

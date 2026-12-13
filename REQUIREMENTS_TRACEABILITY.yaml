@@ -1,0 +1,224 @@
+{
+  "A01": {
+    "requirement": "基线与复用可追溯",
+    "positive": "带来源和时间的仓快照、先进能力复用 ADR",
+    "negative": "无权限远端必须为 unknown/access_denied",
+    "owner": "仓 owner / 00",
+    "phases": [
+      "00"
+    ],
+    "tests": [
+      "tests/test_audit.py"
+    ]
+  },
+  "A02": {
+    "requirement": "依赖来源、许可证可核实",
+    "positive": "比对固定提交、摘要、NOTICE",
+    "negative": "许可证空白、hash 改动拒绝导入",
+    "owner": "治理 owner / 01–02",
+    "phases": [
+      "01",
+      "02"
+    ],
+    "tests": [
+      "tools/upstream.py",
+      "tools/supply.py"
+    ]
+  },
+  "A03": {
+    "requirement": "核心可离线运行且模型无关",
+    "positive": "干净安装和无模型任务链",
+    "negative": "无 API 密钥仍可验证，缺包时明确阻断",
+    "owner": "工程验证 / 02、08、19",
+    "phases": [
+      "02",
+      "08",
+      "19"
+    ],
+    "tests": [
+      "tests/test_cli.py",
+      "tests/test_adapters.py"
+    ]
+  },
+  "A04": {
+    "requirement": "敏感操作默认拒绝且隔离生效",
+    "positive": "策略测试和隔离环境观察",
+    "negative": "实机、push、冻结标准修改的无权限用例",
+    "owner": "策略/CI owner / 03、13、20",
+    "phases": [
+      "03",
+      "13",
+      "20"
+    ],
+    "tests": [
+      "tests/test_policy.py",
+      "tests/test_runner.py",
+      "tests/test_control.py"
+    ]
+  },
+  "A05": {
+    "requirement": "契约与历史状态可重放",
+    "positive": "Schema、固定摘要、事件 replay",
+    "negative": "重复键、丢失引用、部分写入、版本错配",
+    "owner": "验证器 / 04、10",
+    "phases": [
+      "04",
+      "10"
+    ],
+    "tests": [
+      "tests/test_contracts.py",
+      "tests/test_evidence.py"
+    ]
+  },
+  "A06": {
+    "requirement": "路由和工作流确定、可解释",
+    "positive": "同输入同结果，技能与检查可追溯",
+    "negative": "越权文本、冲突、DAG 循环与非法恢复",
+    "owner": "验证器 / 05–07",
+    "phases": [
+      "05",
+      "06",
+      "07"
+    ],
+    "tests": [
+      "tests/test_route.py",
+      "tests/test_skills.py",
+      "tests/test_plan.py"
+    ]
+  },
+  "A07": {
+    "requirement": "真实断言驱动验证",
+    "positive": "基线预期失败、修复后通过、回归",
+    "negative": "注入假成功、挂起、漏夹具、候选降低断言",
+    "owner": "独立 reviewer / 09、11",
+    "phases": [
+      "09",
+      "11"
+    ],
+    "tests": [
+      "tests/test_runner.py",
+      "tests/test_gate_mutations.py"
+    ]
+  },
+  "A08": {
+    "requirement": "证据完整且独立",
+    "positive": "干净检出复验及独立收据",
+    "negative": "错候选、伪造报告、自审、错运行模式",
+    "owner": "独立 reviewer / 10–11",
+    "phases": [
+      "10",
+      "11"
+    ],
+    "tests": [
+      "tests/test_review.py",
+      "tests/test_evidence.py"
+    ]
+  },
+  "A09": {
+    "requirement": "关键状态机不变量覆盖",
+    "positive": "有界模型通过、代码回归复现关键轨迹",
+    "negative": "有意去除校验必须生成反例",
+    "owner": "形式化 owner / 12",
+    "phases": [
+      "12"
+    ],
+    "tests": [
+      "tests/test_traces.py",
+      "verification/formal/check.py"
+    ]
+  },
+  "A10": {
+    "requirement": "控制故障与模式边界清楚",
+    "positive": "离线故障注入、无设备访问及停止语义证据",
+    "negative": "陈旧反馈、掉线、并发停止；模拟证据满足不了实机要求",
+    "owner": "控制 owner / 13",
+    "phases": [
+      "13"
+    ],
+    "tests": [
+      "tests/test_control.py"
+    ]
+  },
+  "A11": {
+    "requirement": "基准可重复且阈值冻结",
+    "positive": "原始样本、环境、重跑区间",
+    "negative": "已知回归、噪声过大或环境漂移",
+    "owner": "基准 owner / 14",
+    "phases": [
+      "14"
+    ],
+    "tests": [
+      "tests/test_benchmark.py",
+      "verification/benchmark/run.py"
+    ]
+  },
+  "A12": {
+    "requirement": "数据及实验可追溯",
+    "positive": "lineage、split 检查、预注册记录及复现结果",
+    "negative": "缺标定、动作未知、数据泄漏、标准被改",
+    "owner": "数据/研究 owner / 15–16",
+    "phases": [
+      "15",
+      "16"
+    ],
+    "tests": [
+      "tests/test_qc.py",
+      "tests/test_research.py"
+    ]
+  },
+  "A13": {
+    "requirement": "知识有出处、可复查",
+    "positive": "证据链接、代码导读、回归提案",
+    "negative": "过时提交、泄密内容或未审核规则拒绝",
+    "owner": "仓 owner / 17–18",
+    "phases": [
+      "17",
+      "18"
+    ],
+    "tests": [
+      "tests/test_notes.py",
+      "tests/test_teaching.py"
+    ]
+  },
+  "A14": {
+    "requirement": "Codex 原生入口实际发现",
+    "positive": "真实安装的根/子目录 smoke，显式入口成功",
+    "negative": "抢占规则、重名、锁失配可发现",
+    "owner": "适配 owner / 19",
+    "phases": [
+      "19"
+    ],
+    "tests": [
+      "tests/test_adapters.py",
+      "tools/codex-smoke.sh"
+    ]
+  },
+  "A15": {
+    "requirement": "CI 门禁与实际候选绑定",
+    "positive": "受保护来源签发的 CI 判定",
+    "negative": "候选伪造同名状态、改门槛、错 SHA、过期结果均拒绝",
+    "owner": "CI owner / 20",
+    "phases": [
+      "20"
+    ],
+    "tests": [
+      "tests/test_ci.py"
+    ]
+  },
+  "A16": {
+    "requirement": "真实仓闭环与安全降级",
+    "positive": "真实业务入口证据、独立复验、接入回滚",
+    "negative": "缺证、冲突升级、未批准发布保持阻断",
+    "owner": "试点/发布 owner / 21–23",
+    "phases": [
+      "21",
+      "22",
+      "23"
+    ],
+    "tests": [
+      "tests/test_integration.py",
+      "tools/check_pilot.py",
+      "tools/version-drill.sh"
+    ]
+  }
+}

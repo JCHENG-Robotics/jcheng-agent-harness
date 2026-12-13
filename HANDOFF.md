@@ -1,0 +1,11 @@
+# Resume the local mission
+
+The technical candidate is 8ed0e92b18cada4e452cb39597085ba7c523baf5, version 0.1.1. The later documentation and audit commits do not change the tested wheel. Read MASTER_PLAN.md, IMPLEMENTATION_STATUS.yaml, VERIFICATION_MATRIX.yaml and BLOCKERS.md. Keep the existing run run-20261213T093900Z-f6eaee8b for provenance. Start a new activity run for subsequent work.
+
+1. From this root run `../.local/env3/bin/jah doctor --repo .` and `../.local/env3/bin/python -B -m unittest discover -s tests -v`. Compare the digest with docs/release/readiness.md and the installed wheel with ../.local/preview-0.1.1/manifest.json. Source-only changes require fresh verification.
+2. Check the phase receipts under evidence/00.json through evidence/23.json and the linked logs. Raw evidence and keys are intentionally local. Local helper ../.local/phase.py captured the original history. Do not overwrite that history. Keep superseding receipts separately.
+3. Use ../.local/review-request for the sanitized local replay request. The business candidate is in ../.local/pilot-3/learning on fix/offline-index-20261213, SHA 8cb464b81efa6af0b1228028b2581ce59372d1ad. No remote is configured. All four installer files were rolled back. Earlier pilots are historical only.
+4. Reopen Phase 11 with an actual independent identity, protected roots and owner-approved mapping. An operator indicated an environment exists. The entry path has not been supplied. Do not ask for secrets. Never reuse a local signer as independent. Freshly freeze after approval or expiry, then rerun the scope comparison. Resolve control owner semantics, knowledge promotion, desktop testing and CI governance separately.
+5. G3, required gates and G4 remain blocked. No scope for real hardware, external publication, business repository edits, tag creation, branch protection changes or push. Preserve all local evidence and get separate owner authority before any new external action.
+
+Local observations use 2026-12-13 Australia/Perth and UTC timestamps in receipts. The non-published activity export is segregated in ../.local. No other agent session is attributed to this task.
