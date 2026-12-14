@@ -279,5 +279,25 @@
   "scope": "local offline only",
   "system_verdict": "BLOCKED",
   "hardware": "not_run",
-  "published": false
+  "published": false,
+  "local_rc": {
+    "version": "1.0.0rc2",
+    "channel": "local",
+    "status": "IMPLEMENTED",
+    "official_release": "BLOCKED",
+    "published": false,
+    "report": "../.local/levels-20261214/REPORT.md",
+    "run_id": "run-20261214T070239Z-b961e222",
+    "branch": "feature/verification-levels",
+    "independent_review": "NOT_RUN"
+  },
+  "previous_rc": {
+    "version": "1.0.0rc1",
+    "channel": "local",
+    "status": "IMPLEMENTED",
+    "official_release": "BLOCKED",
+    "published": false,
+    "report": "../.local/v1-delivery/REPORT.md",
+    "run_id": "run-20261214T064845Z-418a16a9"
+  }
 }

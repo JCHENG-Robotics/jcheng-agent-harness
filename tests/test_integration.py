@@ -42,7 +42,9 @@ class Adoption(Lab):
         with self.assertRaises(PermissionError):
             binding(self.repo)
     def test_version(self):
-        for change in [dict(release="9.0.0"),dict(contracts_major=2),dict(bundle_sha256="e"*64)]:
+        for change in [dict(release="1.0.0" if "rc" in VERSION else "1.0.0rc1"),
+                       dict(compatibility=self.lock["compatibility"]|dict(python_min="99.0")),
+                       dict(release="9.0.0"),dict(contracts_major=2),dict(bundle_sha256="e"*64)]:
             with self.assertRaises(ValueError):
                 check_lock(envelope(self.body|dict(lock=self.lock|change),"release"))
         with self.assertRaises(ValueError):

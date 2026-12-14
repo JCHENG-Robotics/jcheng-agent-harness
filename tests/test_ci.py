@@ -9,7 +9,7 @@ class Origin(unittest.TestCase):
         def check(c):
             return evaluate(c,expected,"2026-01-01T01:00:00Z")
         self.assertEqual(check(claim)["binding"],"matched")
-        for patch in [dict(app_id=0),dict(head="bad"),dict(workflow_digest="changed"),dict(attempt=2),
+        for patch in [dict(app_id=0),dict(attempt=True),dict(app_id=True),dict(head="bad"),dict(workflow_digest="changed"),dict(attempt=2),
                 dict(cancelled=True),dict(bundle="old"),dict(expires=claim["issued"]),
                 dict(independent_verdict="blocked"),dict(event="pull_request")]:
             with self.assertRaises(PermissionError):

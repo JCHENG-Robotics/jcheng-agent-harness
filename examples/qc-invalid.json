@@ -1,0 +1,58 @@
+{
+  "standard": {
+    "unit": "rad",
+    "transform": "camera-arm@1",
+    "calibration": "demo@1",
+    "clock": "mono",
+    "period": 10,
+    "skew": 1,
+    "streams": {
+      "rgb": [
+        16,
+        12
+      ]
+    },
+    "sources": {
+      "sample-01": "645b064aff90549d3c85df8dff15f8265461e5f6f5e8376f2cd45d1938460227"
+    }
+  },
+  "digest": "8328d7fa82b782497dccc1630489d5b97dd24b4b0efd38bd517552858bd70c1a",
+  "episodes": [
+    {
+      "id": "sample-01",
+      "source": "synthetic",
+      "authorized": true,
+      "sha256": "645b064aff90549d3c85df8dff15f8265461e5f6f5e8376f2cd45d1938460227",
+      "group": "demo",
+      "split": "dev",
+      "length": 3,
+      "unit": "rad",
+      "transform": "camera-arm@1",
+      "calibration": "demo@1",
+      "complete": true,
+      "sample_review": "pass",
+      "action": "measured",
+      "start": 0,
+      "streams": {
+        "rgb": {
+          "authorized": true,
+          "indices": [
+            false,
+            1,
+            2
+          ],
+          "timestamps": [
+            0,
+            10,
+            20
+          ],
+          "clock": "mono",
+          "shape": [
+            16,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

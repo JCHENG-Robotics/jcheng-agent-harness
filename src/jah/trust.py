@@ -12,12 +12,24 @@ def root():
     require(home.is_dir(),"trust root")
     return home
 
+def distinct_signers(home):
+    """Compare Ed25519 SubjectPublicKeyInfo, independent of PEM formatting."""
+    keys=set()
+    for role in ROLES:
+        pub=inside(home,role+".pub")
+        require(pub.is_file() and pub.stat().st_size<=512,"invalid public key file")
+        der=ssl("pkey","-pubin","-in",pub,"-outform","DER")
+        require(len(der)==44 and der[:12]==bytes.fromhex("302a300506032b6570032100"),"Ed25519 required")
+        keys.add(der)
+    require(len(keys)==len(ROLES),"shared signer")
+
 def protected():
     home=root()
     return (home==Path("/etc/jah") and os.getuid()!=0 and
             not any(os.access(home/(r+".key"),os.R_OK) for r in ROLES) and
-            all(p.stat().st_uid==0 and not os.access(p,os.W_OK)
-                for p in [home,*[home/(r+".pub") for r in ROLES],home/"authority.json"]))
+            all(not p.is_symlink() and p.stat().st_uid==0 and not p.stat().st_mode & 0o022
+                and not os.access(p,os.W_OK)
+                for p in [home.parent,home,*[home/(r+".pub") for r in ROLES],home/"authority.json"]))
 
 def ssl(*args):
     return subprocess.run(["/usr/bin/openssl",*map(str,args)],env={"PATH":"/usr/bin"},
