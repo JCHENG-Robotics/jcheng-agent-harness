@@ -1,5 +1,9 @@
 # Resume the local mission
 
+Branch feature/verification-levels uses local 1.0.0rc2. See docs/assurance.md and ../.local/levels-20261214/REPORT.md. The local CLI is .venv-rc2/bin/jah. RC1 remains in .venv. No independent identity is certified by fixture tests. Phase 11, Phase 21 and release remain blocked.
+
+## Previous RC1
+
 Local 1.0.0rc1 runs on the delivery branch. Read docs/rc.md and ../.local/v1-delivery/REPORT.md. Keep the original preview and its review package separate. Never transfer a previous approval to this build.
 
 ## Historical 0.1.1 handoff

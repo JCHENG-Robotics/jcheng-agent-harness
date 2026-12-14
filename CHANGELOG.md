@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0rc2 · Local development branch
+
+- Add jah assurance for L1 self-checks, L2 pinned offline reruns and L3 delegation to the existing protected verdict.
+- Include the offline L2 helper, examples and an eight-case check suite. L2 observations are unsigned and advisory.
+
 ## 1.0.0rc1 · Local evaluation only
 
 - Add read-only task and Git preflight, plus a batch metadata audit with quarantine exit code 4.

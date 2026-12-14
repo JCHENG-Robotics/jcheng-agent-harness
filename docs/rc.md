@@ -1,14 +1,17 @@
-# JAH 1.0.0rc1 本地试用
+# JAH 1.0.0rc2 本地试用
 
 Linux x86_64 需要 CPython 3.12、venv 和 Bash。首次使用前，从可信渠道核对压缩包 SHA-256。解包后进入目录，运行以下命令。全程离线，安装到新的 .venv，已有目录会被保留。
 
 ```bash
 bash install.sh
+.venv/bin/jah assurance l1 --suite --format text
 .venv/bin/jah check --task examples/task.json --format text
 .venv/bin/jah qc --input examples/qc.json --format text
 ```
 
 用 `examples/qc-invalid.json` 替换最后一行的输入，可以看到布尔值冒充帧编号 0 被拦截，退出码为 4。去掉 `--format text` 即输出 JSON。增加 `--out 新文件.json` 保存结果，已有文件不会覆盖。
+
+三级验证详见安装包 ASSURANCE.md 或源码 docs/assurance.md。L2 使用独立环境，原 L3 门禁保持有效。
 
 ## 自己的数据
 

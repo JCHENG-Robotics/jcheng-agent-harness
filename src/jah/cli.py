@@ -16,7 +16,19 @@ from .integration import plan,apply,rollback,check_lock
 from .skills import catalog,prepare
 from .adapters.activity import reference
 
+ASSURANCE = {
+    "l1": "Run developer checks locally without signing",
+    "prepare": "Freeze L2 inputs and print the request SHA-256",
+    "l2": "Recompute a pinned request in an independent offline workspace",
+    "compare": "Recompute and compare returned L2 observations",
+    "l3": "Use the original protected verdict and signed evidence",
+}
 COMMANDS={
+ "assurance l1":"suite! task? candidate? input? standard-pin? repo? out?",
+ "assurance prepare":"suite! task? candidate? input? standard-pin? repo? author out",
+ "assurance l2":"request pin reviewer out repo?",
+ "assurance compare":"request pin result result-pin repo?",
+ "assurance l3":"freeze candidate bundle review replay repo?",
  "check":"task repo? candidate? out?", "qc":"input pin? out?",
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
@@ -34,10 +46,12 @@ def parser():
     for cmd,fields in COMMANDS.items():
         prefix,_,name=cmd.rpartition(" ")
         if prefix not in groups:
-            groups[prefix]=groups[""].add_parser(prefix).add_subparsers(required=True)
+            help_text = "L1 developer, L2 independent replay, L3 protected verdict" if prefix=="assurance" else None
+            groups[prefix]=groups[""].add_parser(prefix,help=help_text).add_subparsers(required=True)
         hints={"qc":"Audit episode metadata without training or media access",
                "check":"Preflight a task and optionally compare a Git candidate"}
-        sub=groups[prefix].add_parser(name,help=hints.get(cmd),description=hints.get(cmd))
+        hint=ASSURANCE[name] if prefix=="assurance" else hints.get(cmd)
+        sub=groups[prefix].add_parser(name,help=hint,description=hint,allow_abbrev=prefix!="assurance")
         sub.set_defaults(cmd=cmd)
         for field in fields.split():
             if field.endswith("!"):
@@ -50,6 +64,24 @@ def parser():
 
 def dispatch(a):
     cmd=a.cmd
+    if cmd.startswith("assurance "):
+        from . import assurance
+        if cmd in ("assurance l1", "assurance prepare"):
+            spec = assurance.subject(suite=a.suite, task=a.task, candidate=a.candidate,
+                                     input=a.input, standard_pin=a.standard_pin)
+            if cmd == "assurance prepare":
+                return assurance.prepare(spec, a.author, a.out, a.repo)
+            result = assurance.local(spec, a.repo)
+            if a.out:
+                publish(a.out, result)
+            return result
+        if cmd == "assurance l2":
+            return assurance.replay(a.request, a.pin, a.reviewer, a.out, a.repo)
+        if cmd == "assurance compare":
+            return assurance.compare(a.request, a.pin, a.result, a.result_pin, a.repo)
+        if cmd == "assurance l3":
+            return assurance.formal(a.repo, a.freeze, a.candidate, a.bundle, a.replay, a.review)
+        raise ValueError("unsupported assurance level")
     if cmd in ("check", "qc"):
         if cmd=="check":
             from .preflight import check
@@ -110,6 +142,20 @@ def dispatch(a):
     raise ValueError("unknown command")
 
 def render(result, style):
+    if style == "text" and "scope" in result and result.get("level") in ("L1", "L2"):
+        lines = [f"{result['level']} · {result['scope']} · {result['status']} · 仅供工程检查"]
+        if "identity" in result:
+            lines.append("复验者身份由操作者声明，未做身份认证。")
+        for key in ("request_pin", "result_pin", "consistency"):
+            if key in result:
+                lines.append(f"{key}  {result[key]}")
+        if "observations" in result:
+            detail=result["observations"]
+            if "cases" in detail:
+                lines.extend(f"{r['case']}  {'OK' if r['matches'] else 'FAILED'}" for r in detail["cases"])
+            else:
+                lines.append(render(detail, style))
+        return "\n".join(lines)
     if style == "text" and result.get("scope") == "offline-metadata":
         lines = [f"元数据检查  {result['total']} 条，需隔离 {result['quarantined']} 条。未核验媒体，未授权训练。"]
         for item in result["episodes"]:
@@ -147,7 +193,12 @@ def main(argv=None):
         reason=str(exc) if type(exc) in (ValueError,PermissionError) else type(exc).__name__
         result={"status":"blocked","reason":reason}
         print(reason,file=sys.stderr)
-        if a.cmd=="verdict":
+        if a.cmd.startswith("assurance "):
+            action=a.cmd.split()[1]
+            result["level"]=action.upper() if action in ("l1","l3") else "L2"
+            result["formal_verdict"]=False
+            result["release_authorized"]=False
+        if a.cmd in ("verdict", "assurance l3"):
             code=5
     print(render(result,a.format))
     return code

@@ -1,6 +1,6 @@
 # Release readiness · HOLD
 
-Local 1.0.0rc1 is available for internal evaluation only. Build from a clean checkout with `bash tools/package-rc.sh "$WHEELHOUSE" /new/output` and compare archive hashes from two builds. The kit contains seven locked dependencies, JAH, notices, checksums and an unsigned manifest. No official signatures. The original acceptance requirements still apply to each exact candidate. See [quick start](../rc.md).
+Local 1.0.0rc2 is available for internal evaluation only. Build from a clean checkout with `bash tools/package-rc.sh "$WHEELHOUSE" /new/output` and compare archive hashes from two builds. The kit contains seven locked dependencies, JAH, notices, checksums and an unsigned manifest. No official signatures. The original acceptance requirements still apply to each exact candidate. See [quick start](../rc.md).
 
 ## 0.1.1 history
 
