@@ -258,6 +258,12 @@ def compare(request, pin, result, result_pin, repo="."):
     """Check both external digests and recompute every observable; never issue a verdict."""
     req = _request(request, pin)
     record = _read(result, result_pin)
+    require(type(record) is dict and record.get("kind") == "jah-l2-observation-v2"
+            and record.get("level") == "L2" and record.get("version") == VERSION,
+            "L2 result format or version mismatch; use the original JAH version")
+    require(record.get("request_pin") == pin, "L2 result belongs to another request")
+    require({"reviewer", "environment", "runtime", "started", "ended"} <= record.keys(),
+            "missing L2 observation fields")
     data, status = _run(req["subject"], repo, sharing=True)
     expected = _observation(req, record["reviewer"], record["environment"],
                             record["runtime"], record["started"], record["ended"], data, status)

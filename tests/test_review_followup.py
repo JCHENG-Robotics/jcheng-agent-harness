@@ -89,6 +89,16 @@ class Sharing(unittest.TestCase):
         with patch("jah.assurance.now", return_value=load(path)["expires"]), self.assertRaises(ValueError):
             assurance.replay(path, pin, "peer", self.d/"again")
 
+    def test_legacy_return_is_diagnosed_before_replay(self):
+        path, out = self.d/"request", self.d/"obs"
+        pin = assurance.prepare(assurance.subject(suite=True), "fixture", path)["request_pin"]
+        publish(out, {"kind":"jah-l2-observation-v1", "version":"1.0.0rc2", "level":"L2"})
+        with patch("jah.assurance._run", side_effect=AssertionError):
+            code, result = call("assurance", "compare", "--request", path, "--pin", pin,
+                                "--result", out, "--result-pin", sha(out.read_bytes()))
+        self.assertEqual(code, 2)
+        self.assertIn("version mismatch", result["reason"])
+
     def test_caps_and_mounts(self):
         with patch("os.geteuid",return_value=1000), patch("socket.if_nameindex",return_value=[(1,"lo")]):
             for key in ("CapEff", "CapPrm", "CapBnd"):
