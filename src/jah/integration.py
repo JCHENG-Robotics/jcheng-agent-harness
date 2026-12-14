@@ -16,6 +16,9 @@ def check_lock(signed):
     body=open_signed(signed,"release")
     lock=validate("lock",body["lock"])
     from .contracts import utc
+    import sys
+    require(sys.version_info[:2]>=tuple(map(int,lock["compatibility"]["python_min"].split("."))),
+            "unsupported Python for release")
     require(utc(body["expires"]) and body["expires"]>now() and lock["release"]==VERSION and
             lock["bundle_sha256"]==release_hash(),"expired or mismatched release")
     require(body.get("profile","read-only") in PROFILES,"unregistered profile")

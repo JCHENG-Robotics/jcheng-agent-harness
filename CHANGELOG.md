@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0rc1 · Local evaluation only
+
+- Add read-only task and Git preflight, plus a batch metadata audit with quarantine exit code 4.
+- Ship offline wheels and examples with a source-bound manifest and a repeatable installer.
+- Detect inconsistent evidence, signer reuse, invalid checkpoints and version drift.
+
 ## Unreleased
 
 ### 0.1.1 local preview

@@ -2,8 +2,8 @@
 from .contracts import validate,require,load,digest,now,publish
 from .evidence import inspect,status
 from .freeze import thaw
-from .trust import protected,authority,root,envelope,open_signed
-from .runner import scope
+from .trust import protected,authority,root,envelope,open_signed,distinct_signers
+from .runner import check_candidate
 from . import VERSION
 
 def review(bundle,replay,out=None,review_file=None):
@@ -23,11 +23,12 @@ def review(bundle,replay,out=None,review_file=None):
     require(doc["candidate_commit"]==original["candidate"] and doc["freeze_digest"]==original["freeze_digest"]
         and doc["manifest_digest"]==original["manifest_digest"] and doc["replay_digest"]==second["manifest_digest"]
         and doc["results"]==second["results"] and doc["issuer"]==host["reviewer"] and
-        doc["issued_at"]<=now(),"review mismatch")
+        max(original["issued_at"],second["issued_at"])<=doc["issued_at"]<=now(),"review mismatch")
+    require(doc["conclusion"]!="accepted" or (second["checks"]=="accepted" and not
+            any(f["severity"]=="blocking" for f in doc["findings"])),"review overclaims evidence")
     if host["implementer"]==doc["issuer"] or not protected():
         raise PermissionError("independent protected reviewer unavailable")
-    keys={(root()/(role+".pub")).read_bytes() for role in ("reviewer","verifier","owner")}
-    require(len(keys)==3,"shared signer")
+    distinct_signers(root())
     return doc
 
 def decide(repo,record,candidate,bundle,replay,review_file):
@@ -36,7 +37,7 @@ def decide(repo,record,candidate,bundle,replay,review_file):
     check_binding(repo,data)
     evidence=inspect(bundle)
     require(evidence["candidate"]==candidate and evidence["freeze_digest"]==digest(data)
-            and evidence["changes"]==scope(repo,data["task"],candidate),"candidate mismatch")
+            and evidence["changes"]==check_candidate(repo,data["task"],candidate),"candidate mismatch")
     if evidence["checks"]!="accepted":
         return dict(status=evidence["checks"],candidate_commit=candidate,freeze_digest=digest(data),
                     results=evidence["results"],reason="prerequisite checks")

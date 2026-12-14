@@ -80,6 +80,7 @@ def inspect(bundle,role="verifier"):
     require(digest(data)==manifest["freeze_digest"],"freeze mismatch")
     expected={"freeze.json"}
     rows=[]
+    previous=data["freeze"]["issued_at"]
     for i in range(2*len(task["acceptance"])):
         name=f"evidence/{i}.json"
         log=f"logs/{i}.json"
@@ -90,6 +91,11 @@ def inspect(bundle,role="verifier"):
                 and e["started_at"]>=data["freeze"]["issued_at"] and
                 set(row)=={"id","target","commit","check_id","result","observation","code","start","end"},
                 "evidence timing or unexpected fields")
+        ac=task["acceptance"][i % len(task["acceptance"])]
+        target="baseline" if i < len(task["acceptance"]) else "candidate"
+        require((row["id"],row["check_id"],row["target"])==(ac["id"],ac["check_id"],target)
+                and type(row["code"]) is int and previous<=row["start"],"observation order or type")
+        previous=row["end"]
         require(e["candidate_commit"]==manifest["candidate"] and e["freeze_digest"]==digest(data)
             and e["task_digest"]==digest(task) and e["task_id"]==task["task_id"]
             and e["mode"]=="offline" and e["issuer"]==role and e["attempt"]==1
@@ -105,4 +111,4 @@ def inspect(bundle,role="verifier"):
     require(set(manifest["files"])==expected,"extra evidence")
     results=summarize(task,rows)
     return dict(candidate=manifest["candidate"],freeze_digest=digest(data),manifest_digest=digest(manifest),
-                checks=status(results),results=results,changes=manifest["changes"])
+                checks=status(results),results=results,changes=manifest["changes"],issued_at=manifest["issued_at"])

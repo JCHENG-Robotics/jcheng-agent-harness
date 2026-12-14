@@ -28,6 +28,14 @@ def advance(plan,caps,directory,task_digest,step_id,receipt,*,manual=False,retry
         item=load(file)
         require(file.name==f"{index:04d}.step" and item["plan"]==bound and
                 item["binding"]==task_digest and item["parent"]==digest(history),"invalid resume")
+        position=sum(h["status"]=="pass" for h in history)
+        require(position<len(plan["steps"]),"extra checkpoint")
+        step=plan["steps"][position]
+        require(set(item)=={"plan","binding","parent","step","receipt","status"} and
+                item["step"]==step["id"] and item["status"] in ("pass","blocked","fail")
+                and (not failed or step["idempotent"]),"invalid checkpoint transition")
+        require(isinstance(item["receipt"],str) and len(item["receipt"])==64
+                and all(c in "0123456789abcdef" for c in item["receipt"]),"invalid receipt digest")
         history.append(item)
         failed=item["status"]!="pass"
     position=sum(h["status"]=="pass" for h in history)

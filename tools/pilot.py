@@ -79,7 +79,7 @@ try:
     frozen=out/"freeze.json"
     stamp=cli("task","freeze","--repo",repo,"--task",t,"--out",frozen)
     step("freeze",stamp)
-    rows=execute(repo,task,base)[1][:3]
+    rows=execute(repo,task,base,baseline_only=True)[1]
     print("before edit",rows)
     require([r["result"] for r in rows]==["fail","pass","pass"],"original problem not reproduced")
     publish(out/"before.json",rows)

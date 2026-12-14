@@ -94,7 +94,7 @@ def interpret(case,code,data):
     except (ValueError,TypeError):
         return "blocked","invalid-output"
 
-def execute(repo,task,candidate):
+def check_candidate(repo,task,candidate,*,baseline_only=False):
     registry=load(ROOT/"checks/registry.yaml")
     probe=ROOT/"checks/offline/check.py"
     require({row["id"] for row in task["inputs"]}=={"fixture.index"} and
@@ -106,17 +106,40 @@ def execute(repo,task,candidate):
                 {"learning.reject-bool","learning.accept-valid","learning.regression"},"incomplete learning checks")
     else:
         require(task["repository"]=="example/manifest-audit","unregistered repository")
+    require(not baseline_only or candidate==task["base_commit"],"baseline mismatch")
     changes=scope(repo,task,candidate)
-    if learning and changes:
+    if learning and not baseline_only:
+        require(git(repo,"rev-list","--parents","-n","1",candidate).decode().split()==
+                [candidate,task["base_commit"]],"expected direct single-parent repair")
+        require({r["check_id"]:r["baseline_expected"] for r in task["acceptance"]}==
+                {"learning.reject-bool":"fail","learning.accept-valid":"pass","learning.regression":"pass"},
+                "learning expectations changed")
         name="src/jcheng_learning/validate/engine.py"
         require(changes==[name],"unexpected learning change")
+        require(git(repo,"ls-tree",candidate,"--",name).startswith(b"100644 blob "),"unexpected mode")
         old=git(repo,"show",task["base_commit"]+":"+name)
         new=git(repo,"show",candidate+":"+name)
         allowed=old.replace(b'if frame.get("frame_index") != expected:',
                     b'if type(frame.get("frame_index")) is not int or frame.get("frame_index") != expected:')
         require(new==allowed,"unreviewed implementation outside approved one-line repair")
+    for ac in task["acceptance"]:
+        key=ac["check_id"]
+        require(key.startswith("learning." if learning else "manifest.") and key in registry,"check mismatch")
+        check=registry[key]
+        require(sha(probe.read_bytes())==check["fixture_sha256"] and
+                set(check["targets"])=={"baseline","candidate"},"fixture drift")
+    return changes
+
+def execute(repo,task,candidate,*,baseline_only=False):
+    changes=check_candidate(repo,task,candidate,baseline_only=baseline_only)
+    registry=load(ROOT/"checks/registry.yaml")
+    probe=ROOT/"checks/offline/check.py"
+    learning=task["repository"]=="JCHENG-Robotics/jcheng-learning"
     rows=[]
-    for target,commit in [("baseline",task["base_commit"]),("candidate",candidate)]:
+    targets=[("baseline",task["base_commit"])]
+    if not baseline_only:
+        targets.append(("candidate",candidate))
+    for target,commit in targets:
         with tempfile.TemporaryDirectory() as d:
             export(repo,commit,Path(d),learning)
             for ac in task["acceptance"]:

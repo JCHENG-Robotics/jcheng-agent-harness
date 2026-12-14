@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "task_id": "T-DEMO-001",
+  "revision": 1,
+  "type": "bugfix",
+  "objective": "修复离线清单中重复帧编号未被识别的问题",
+  "repository": "example/manifest-audit",
+  "base_commit": "1111111111111111111111111111111111111111",
+  "profile": "offline",
+  "requested_capabilities": [
+    "repo.read",
+    "workspace.write",
+    "offline.check"
+  ],
+  "allowed_paths": [
+    "src/manifest.py",
+    "tests/test_manifest.py"
+  ],
+  "inputs": [
+    {
+      "id": "fixture.index",
+      "sha256": "4c0dea12f819991f8387f8613e7cfea8e5661ad8b98c9c05d8e38a1f76bb09aa"
+    }
+  ],
+  "frozen_standards": [],
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "check_id": "manifest.reject-duplicates",
+      "baseline_expected": "fail",
+      "candidate_expected": "pass",
+      "mode": "offline"
+    },
+    {
+      "id": "AC-02",
+      "check_id": "manifest.accept-valid",
+      "baseline_expected": "pass",
+      "candidate_expected": "pass",
+      "mode": "offline"
+    }
+  ],
+  "independent_review_required": true
+}

@@ -17,6 +17,7 @@ from .skills import catalog,prepare
 from .adapters.activity import reference
 
 COMMANDS={
+ "check":"task repo? candidate? out?", "qc":"input pin? out?",
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
  "task validate":"task","route":"task","task freeze":"task out previous? repo?",
@@ -34,7 +35,9 @@ def parser():
         prefix,_,name=cmd.rpartition(" ")
         if prefix not in groups:
             groups[prefix]=groups[""].add_parser(prefix).add_subparsers(required=True)
-        sub=groups[prefix].add_parser(name)
+        hints={"qc":"Audit episode metadata without training or media access",
+               "check":"Preflight a task and optionally compare a Git candidate"}
+        sub=groups[prefix].add_parser(name,help=hints.get(cmd),description=hints.get(cmd))
         sub.set_defaults(cmd=cmd)
         for field in fields.split():
             if field.endswith("!"):
@@ -47,6 +50,16 @@ def parser():
 
 def dispatch(a):
     cmd=a.cmd
+    if cmd in ("check", "qc"):
+        if cmd=="check":
+            from .preflight import check
+            result=check(load(a.task),a.repo,a.candidate)
+        else:
+            from .qc import batch
+            result=batch(load(a.input),a.pin)
+        if a.out:
+            publish(a.out,result)
+        return result
     if cmd=="domain":
         from .domains import run
         return run(a.kind,load(a.input),a.repo)
@@ -96,6 +109,26 @@ def dispatch(a):
         return rollback(a.repo,a.receipt)
     raise ValueError("unknown command")
 
+def render(result, style):
+    if style == "text" and result.get("scope") == "offline-metadata":
+        lines = [f"元数据检查  {result['total']} 条，需隔离 {result['quarantined']} 条。未核验媒体，未授权训练。"]
+        for item in result["episodes"]:
+            if item["reasons"]:
+                label = json.dumps(item["id"],ensure_ascii=False)
+                lines.append(f"  {label}  {', '.join(item['reasons'])}")
+        return "\n".join(lines)
+    if style == "text" and result.get("scope") == "preflight":
+        state = {"allow":"可按计划继续", "needs_input":"需补充信息", "deny":"已拒绝"}[result["decision"]]
+        lines = [f"任务预检  {state}。未执行候选代码，仍需独立复验。"]
+        if result["decision"] == "allow":
+            lines.append("流程  " + " → ".join(result["steps"]))
+            if result.get("changed"):
+                lines.append("变更  " + ", ".join(result["changed"]))
+        else:
+            lines.append("原因  " + ", ".join(result["reasons"] + result["missing"]))
+        return "\n".join(lines)
+    return json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2 if style=="text" else None)
+
 def main(argv=None):
     try:
         a=parser().parse_args(argv)
@@ -116,5 +149,5 @@ def main(argv=None):
         print(reason,file=sys.stderr)
         if a.cmd=="verdict":
             code=5
-    print(json.dumps(result,sort_keys=True,ensure_ascii=False,indent=2 if a.format=="text" else None))
+    print(render(result,a.format))
     return code

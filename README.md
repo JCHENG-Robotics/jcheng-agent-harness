@@ -1,5 +1,11 @@
 # JCHENG Agent Harness
 
+**1.0.0rc1 · Local release candidate** · [Source installation](docs/install.md) · [Offline kit in Chinese](docs/rc.md)
+
+After installation try `.venv/bin/jah check --task examples/task.json` or `.venv/bin/jah qc --input examples/qc.json`. Both commands run offline without keys. The candidate is unpublished and requires fresh evidence.
+
+## Hosted version
+
 **v0.1.1 · Engineering Preview** · Private repository · [简体中文](README.zh-CN.md)
 
 JAH is the **Engineering Infrastructure Layer** for JCHENG-Robotics. It validates engineering task contracts, selects versioned review procedures, runs bounded offline checks on Git objects and checks signed evidence against frozen criteria. It can also run in a standalone checkout outside the organization.

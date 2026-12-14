@@ -1,5 +1,18 @@
 # JCHENG Agent Harness
 
+**1.0.0rc1 · 本地试用**　[离线包快速入门](docs/rc.md) · [源码安装](docs/install.md)
+
+安装后直接检查任务或数据。示例使用合成元数据，无需密钥、网络或常驻服务。
+
+```bash
+.venv/bin/jah check --task examples/task.json --format text
+.venv/bin/jah qc --input examples/qc.json --format text
+```
+
+本地 RC 未发布，原冻结候选和正式门禁保持独立。
+
+## 已托管版本
+
 **v0.1.1 · Engineering Preview（工程预览版）** · 组织私有仓库 · [English](README.md)
 
 JAH 定位为 JCHENG-Robotics 的 **Engineering Infrastructure Layer（工程基础设施层）**。它校验工程任务契约、选择已锁定的审查流程、从 Git 对象导出受限检查输入，并依据冻结标准核对签名证据。独立检出后即可在组织之外使用。

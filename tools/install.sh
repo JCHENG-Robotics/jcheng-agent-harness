@@ -1,10 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 : "${1:?fresh venv path}" "${2:?offline wheelhouse}"
-test ! -e "$1" || { echo "existing environment" >&2; exit 3; }
-unset PYTHONPATH
+[[ ! -e "$1" && ! -L "$1" ]] || { echo "existing environment" >&2; exit 3; }
+unset PYTHONPATH PYTHONHOME
+export PIP_CONFIG_FILE=/dev/null
 export PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1 SOURCE_DATE_EPOCH=1704067200
-python3 -m venv "$1"
+python3.12 -I -m venv "$1"
 py="$1/bin/python"
 "$py" -m pip install -q --no-index --find-links "$2" --require-hashes -r requirements.lock
 stage=$(mktemp -d)

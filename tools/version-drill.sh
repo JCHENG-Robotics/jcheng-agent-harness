@@ -1,11 +1,12 @@
 #!/bin/bash
 set -euo pipefail
-unset PYTHONPATH
+unset PYTHONPATH PYTHONHOME
+export PIP_CONFIG_FILE=/dev/null
 export PIP_NO_INDEX=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 : "${1:?wheelhouse}" "${2:?old wheel}" "${3:?new wheel}"
 d=$(mktemp -d)
 trap 'rm -rf -- "$d"' EXIT
-python3 -m venv "$d/env"
+python3.12 -I -m venv "$d/env"
 py="$d/env/bin/python"
 "$py" -m pip install -q --no-index --find-links "$1" --require-hashes -r requirements.lock
 for wheel in "$2" "$3" "$2"; do
