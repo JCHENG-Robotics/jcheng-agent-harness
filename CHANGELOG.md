@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Check supported L2 runtime claims before execution and comparison. Keep the declaration unsigned.
+- Reject exposed home contents, SSH configuration and whole /etc mounts in offline checks.
+- Explain how to recover from a packaged source commit mismatch without weakening the binding.
+
 ## 1.0.0rc3 · Local follow-up to RC2 review
 
 - Refuse disallowed, unclassified or unlabeled tasks before exporting or replaying L2 records.

@@ -1,5 +1,9 @@
 # Resume the local mission
 
+Branch fix/rc3-l2-boundaries contains unreleased changes after the RC3 review. See ../.local/review-rc3-sii0bW/REPORT.md in the original workspace. Only the frozen 79d7991ad4c531b5ea42db0b2212a539088c93e5 build received the external L2 return. Its eight synthetic observations matched. Identity and host remain unverified. Use .venv-rc3/bin/jah for that return. The development branch has local regression coverage only. Phase 11, Phase 21 and release remain blocked.
+
+## Frozen RC3
+
 Branch fix/rc2-review-findings uses 1.0.0rc3. See docs/assurance.md. Local receipt locations are relative to the original workspace only. Read ../.local/review-rc2-20261214/REPORT.md. The RC2 return was compared with the original RC2 CLI. Retain the previous binaries and requests for replay. No release or business authorization was granted.
 
 ## Previous RC2

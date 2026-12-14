@@ -72,6 +72,18 @@ python3.12 -IB kit/verify-source.py source.tar.gz commit.raw "$EXPECTED_COMMIT"
 
 通过 package-rc.sh 构建的安装包会在请求及结果中记录 source_commit。源码开发环境可能显示 null。结果还记录 Python、平台和 requirements.lock 摘要。这些字段没有单独签发。依赖文件需额外核对 kit/SHA256SUMS。
 
+**核对安装包生成的请求** 时，使用生成请求的原始离线包。即使版本号和资源摘要相同，源码目录和普通源码安装缺少对应的 SOURCE_COMMIT 时也会拒绝核对。请勿手填提交号、修改原始请求或改用其他构建。以下命令在已核验的交接包根目录运行，核对方提供原始回传文件路径 RESULT 和两个独立留存的摘要。
+
+```bash
+unset PYTHONPATH PYTHONHOME
+work=$(mktemp -d)
+bash kit/install.sh "$work/venv" &&
+  "$work/venv/bin/jah" assurance compare --request request.json --pin "$REQUEST_SHA256" \
+    --result "$RESULT" --result-pin "$RESULT_SHA256"
+```
+
+**RC3 复验后的开发分支** 仅接受 Linux x86_64、CPython 3.12.x 和相同依赖锁摘要。不同补丁版本可重算，命令摘要中的 runtime_attested=false 表示运行环境仍由复验方声明。启动前和运行时都拒绝挂载整个 /etc、暴露 /etc/ssh，以及非空、不可读或链接形式的 /home 和 /root。操作者仍须提供无敏感挂载的隔离环境。这些补丁未包含在冻结的 RC3 中。
+
 ## L3
 
 持有适用当前候选的合法签发材料后，以下入口转交原有判定器。原始 verify、review replay、review validate、verdict 接口保持可用。

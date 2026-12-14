@@ -172,6 +172,17 @@ def _runtime():
                 lock_sha256=sha((ROOT / "requirements.lock").read_bytes()))
 
 
+def _validate_runtime(runtime):
+    """Check the offline kit's compatibility range, not the origin of the claim."""
+    _exact(runtime, "python os architecture implementation lock_sha256")
+    require(runtime["os"] == "Linux" and runtime["architecture"] == "x86_64"
+            and runtime["implementation"] == "CPython"
+            and isinstance(runtime["python"], str)
+            and re.fullmatch(r"3[.]12[.](?:0|[1-9][0-9]*)", runtime["python"])
+            and runtime["lock_sha256"] == sha((ROOT / "requirements.lock").read_bytes()),
+            "invalid runtime for L2 kit (Linux x86_64, CPython 3.12.x, matching lock required)")
+
+
 def _expiry(issued):
     try:
         return (datetime.fromisoformat(issued) + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -207,8 +218,9 @@ def _request(path, pin):
         _label(req["expected_reviewer"])
     require(utc(req["issued"]) and utc(req["expires"]) and
             req["expires"] == _expiry(req["issued"]), "invalid L2 request interval")
-    require(req["version"] == VERSION and req["bundle"] == release_hash()
-            and req["source_commit"] == _commit(), "JAH build mismatch")
+    require(req["version"] == VERSION and req["bundle"] == release_hash(), "JAH build mismatch")
+    require(req["source_commit"] == _commit(),
+            "L2 source commit mismatch. Use bin/jah installed from the original offline kit")
     return req
 
 
@@ -222,11 +234,7 @@ def _reviewer(req, reviewer):
 def _observation(req, reviewer, peer, runtime, started, ended, data, status):
     _reviewer(req, reviewer)
     _separate(req["origin"], peer)
-    _exact(runtime, "python os architecture implementation lock_sha256")
-    require(runtime["os"] == "Linux" and runtime["lock_sha256"] == _runtime()["lock_sha256"]
-            and runtime["implementation"] == "CPython"
-            and re.fullmatch(r"3[.][0-9]+[.][0-9]+", runtime["python"])
-            and re.fullmatch(r"[a-zA-Z0-9_-]{1,48}", runtime["architecture"]), "invalid runtime")
+    _validate_runtime(runtime)
     require(utc(started) and utc(ended) and req["issued"] <= started <= ended < req["expires"]
             and ended <= now(), "invalid replay interval")
     return dict(kind="jah-l2-observation-v2", level="L2", version=VERSION, bundle=req["bundle"],
@@ -243,15 +251,18 @@ def replay(request, pin, reviewer, out, repo="."):
     require(req["issued"] <= now() < req["expires"], "L2 request not current")
     peer = environment(req["id"], reviewer=True)
     _separate(req["origin"], peer)
+    runtime = _runtime()
+    _validate_runtime(runtime)
     start = now()
     data, status = _run(req["subject"], repo, sharing=True)
     require(peer == environment(req["id"], reviewer=True) and req["bundle"] == release_hash(),
             "review environment changed")
-    result = _observation(req, reviewer, peer, _runtime(), start, now(), data, status)
+    result = _observation(req, reviewer, peer, runtime, start, now(), data, status)
     require(len(canonical(result)) < MAX, "oversized observation")
     publish(out, result)
     return dict(level="L2", status=status, result_pin=_pin(result), identity="declared",
-                scope=result["scope"], identity_attested=False, environment_attested=False, formal_verdict=False, release_authorized=False)
+                scope=result["scope"], identity_attested=False, environment_attested=False,
+                runtime_attested=False, formal_verdict=False, release_authorized=False)
 
 
 def compare(request, pin, result, result_pin, repo="."):
@@ -264,12 +275,14 @@ def compare(request, pin, result, result_pin, repo="."):
     require(record.get("request_pin") == pin, "L2 result belongs to another request")
     require({"reviewer", "environment", "runtime", "started", "ended"} <= record.keys(),
             "missing L2 observation fields")
+    _validate_runtime(record["runtime"])
     data, status = _run(req["subject"], repo, sharing=True)
     expected = _observation(req, record["reviewer"], record["environment"],
                             record["runtime"], record["started"], record["ended"], data, status)
     require(canonical(expected) == canonical(record), "inconsistent L2 observation")
     return dict(level="L2", scope=record["scope"], reviewer=record["reviewer"], status=status,
-                identity_attested=False, environment_attested=False, runtime=record["runtime"],
+                identity_attested=False, environment_attested=False, runtime_attested=False,
+                runtime=record["runtime"],
                 identity="declared", consistency="matched", request_pin=pin, result_pin=result_pin,
                 formal_verdict=False, release_authorized=False)
 

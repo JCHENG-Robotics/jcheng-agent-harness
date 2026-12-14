@@ -289,6 +289,17 @@
     "report": "../.local/review-rc2-20261214/REPORT.md",
     "run_id": "run-20261214T101902Z-510d7ff4",
     "branch": "fix/rc2-review-findings",
+    "commit": "79d7991ad4c531b5ea42db0b2212a539088c93e5",
+    "independent_review": "L2_SYNTHETIC_MATCHED_UNATTESTED",
+    "review_report": "../.local/review-rc3-sii0bW/REPORT.md"
+  },
+  "rc3_followup": {
+    "branch": "fix/rc3-l2-boundaries",
+    "run_id": "run-20261214T122106Z-f186922b",
+    "channel": "local-development",
+    "published": false,
+    "official_release": "BLOCKED",
+    "findings": ["P2-RC3-1", "P2-RC3-2", "P3-RC3-1"],
     "independent_review": "NOT_RUN"
   },
   "previous_rc": {
