@@ -1,26 +1,43 @@
 # JCHENG Agent Harness
 
-Experimental · 0.1.1 local preview · 2026-12-13. [简体中文](README.zh-CN.md)
+**v0.1.1 · Engineering Preview** · Private repository · [简体中文](README.zh-CN.md)
 
-JAH validates typed engineering tasks, routes them to locked procedures, runs bounded offline checks on Git objects, and compares signed results. It has no model API, scheduler, service, device or runtime ROS dependency. Independent acceptance and release are **BLOCKED**. See [verification](docs/verification.md) and the [real-repository pilot](docs/pilot.md).
+JAH is the **Engineering Infrastructure Layer** for JCHENG-Robotics. It validates engineering task contracts, selects versioned review procedures, runs bounded offline checks on Git objects and checks signed evidence against frozen criteria. It can also run in a standalone checkout outside the organization.
 
-## Try it locally
+| Gate | Status | Evidence still needed |
+|---|---|---|
+| Phase 11 · Independent review | **BLOCKED** | Protected reviewer identity, a clean independent replay and signed findings for the exact candidate |
+| Phase 21 · Business pilot | **BLOCKED** | Owner-approved integration, independent verification, a trusted verdict and rollback evidence for the real repository |
+| v1.0 · Release | **HOLD** | All mandatory phase and system gates, protected CI, license decision and explicit release approval |
 
-Run from the repository root. The wheelhouse here is a sibling of this checkout. Use a new virtual environment.
+The [pilot](docs/pilot.md) exercised a real validator with synthetic offline inputs. Developer checks and advisory CI cannot grant formal acceptance. Keep adoption optional until independent review and the business pilot pass and each repository owner approves integration.
+
+## Scope
+
+JAH has its own source, version, CI, installation, removal and release cycle. Robot runtime components must remain independent of JAH. Its CLI and JSON contracts require no model provider, hosted platform, ROS service, API credentials, Paperclip, Noodle or resident agent orchestrator. Adapters are optional. The current isolated runner targets Linux. See [responsibilities and platform limits](docs/ecosystem.md).
+
+## Standalone quick start
+
+Use a trusted source checkout on x86-64 Linux with CPython 3.12, venv, Git, OpenSSL 3 and working bubblewrap user namespaces. Set `WHEELHOUSE` to the absolute path of a reviewed directory containing the seven locked wheels. [Prepare dependencies](docs/install.md) separately if needed. No sibling repository or developer evidence directory is required.
 
 ```bash
-bash tools/install.sh .venv ../.local/wheels
+python3 -I -B tools/supply.py "$WHEELHOUSE"
+bash tools/install.sh .venv "$WHEELHOUSE"
 .venv/bin/jah doctor --repo .
 .venv/bin/jah task validate --task tests/fixtures/task.json
 .venv/bin/jah route --task tests/fixtures/task.json
 .venv/bin/jah domain --kind playbook --input tests/fixtures/task.json
-.venv/bin/python -B -m unittest discover -s tests -v
+.venv/bin/python -I -B -m unittest discover -s tests -v
 ```
 
-The example task contains illustrative hashes. The fixture suite creates real commits, fresh local keys and actual probe hashes. For a full local comparison run the [pilot instructions](docs/pilot.md). Keep all pilot outputs private. No sample document grants authority.
+The fixture suite creates disposable Git commits and test identities. Keep outputs private. To remove the CLI from this dedicated environment, run `.venv/bin/python -I -m pip uninstall -y jcheng-agent-harness` after rolling back any approved managed files. See [installation and rollback](docs/install.md).
 
-## Guides
+## Provenance and use
 
-[Architecture](docs/architecture.md) · [Installation and rollback](docs/install.md) · [CLI and domain APIs](docs/user.md) · [Developer and skill authoring](docs/development.md) · [Integration](docs/integration.md) · [Security](docs/security.md) · [Upstreams](docs/adr/0001-upstream.md) · [Notices](third_party/NOTICE.md) · [Release readiness](docs/release/readiness.md)
+The frozen JAH source is `8ed0e92b18cada4e452cb39597085ba7c523baf5`. Later documentation and packaging aids preserve that commit. The separate learning candidate is identified in the [pilot record](docs/pilot.md). Raw evidence, review packets, signing material and business checkouts stay outside this repository. References to local paths in historical reports describe the original build environment.
 
-The working [plan](MASTER_PLAN.md), [status](IMPLEMENTATION_STATUS.yaml), [requirements](REQUIREMENTS_TRACEABILITY.yaml), [verification matrix](VERIFICATION_MATRIX.yaml), [risks](RISK_REGISTER.md), [blockers](BLOCKERS.md), [decisions](DECISIONS.md) and [handoff](HANDOFF.md) are for local recovery. No outbound license selected.
+No outbound open-source license has been approved for JAH. Keep this preview internal. Third-party terms and attributions remain in [NOTICE](third_party/NOTICE.md), the [source register](third_party/sources.lock.json) and [dependency licenses](third_party/licenses).
+
+[Architecture](docs/architecture.md) · [CLI](docs/user.md) · [Development and skills](docs/development.md) · [Integration](docs/integration.md) · [Security](docs/security.md) · [Upstream review](docs/adr/0001-upstream.md) · [Verification](docs/verification.md) · [Release readiness](docs/release/readiness.md)
+
+[Plan](MASTER_PLAN.md) · [Status](IMPLEMENTATION_STATUS.yaml) · [Requirements](REQUIREMENTS_TRACEABILITY.yaml) · [Verification matrix](VERIFICATION_MATRIX.yaml) · [Risks](RISK_REGISTER.md) · [Blockers](BLOCKERS.md) · [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

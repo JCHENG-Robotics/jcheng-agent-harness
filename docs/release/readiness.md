@@ -1,5 +1,7 @@
 # Release readiness · HOLD
 
+Private Engineering Preview hosting is authorized separately from release. The following record describes the 2026-12-13 local build. Its paths and original delivery status are historical. Phase 11 and Phase 21 remain blocked. See [current boundaries](../ecosystem.md) and [standalone reproduction](../install.md).
+
 Local engineering candidate 0.1.1, source 8ed0e92b18cada4e452cb39597085ba7c523baf5. Wheel SHA-256 9dec30e6b328b1b1464d18c9641251ea2d233d9076d2c1f98a627e0b0dbd04a7. Launch the installed CLI at ../.local/env3/bin/jah. Local rebuild, rollback and test outputs are in ../.local/rebuild3.log and ../.local/drill.log. A signed local development manifest provides a tamper check only.
 
 |Component|Exercised|Availability|

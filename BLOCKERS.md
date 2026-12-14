@@ -1,6 +1,6 @@
 # Blockers
 
-Remote access, owner license selection, trusted signing, reviewer independence, production CI and publication remain unconfirmed.
+Private Engineering Preview hosting is in scope. License selection, trusted signing, reviewer independence, production CI and publication remain open. The following 2026-12-13 observations retain their original scope. A GitHub push cannot discharge an acceptance gate.
 
 - 00 Local inventory and pytest only. Remote and owner authority unknown.
 - 10 Local tamper detection only. No production issuer, external trust or shared export.
