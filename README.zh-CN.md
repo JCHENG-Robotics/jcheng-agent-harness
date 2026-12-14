@@ -1,6 +1,6 @@
 # JCHENG Agent Harness
 
-**1.0.0rc2 · 本地试用**　[离线包快速入门](docs/rc.md) · [源码安装](docs/install.md)
+**1.0.0rc3 · 本地试用**　[离线包快速入门](docs/rc.md) · [源码安装](docs/install.md)
 
 [三级验证](docs/assurance.md) 支持 L1 本地自检、L2 隔离重跑、L3 原生正式判定。前两级不授予正式验收。
 

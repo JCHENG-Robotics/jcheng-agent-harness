@@ -281,6 +281,17 @@
   "hardware": "not_run",
   "published": false,
   "local_rc": {
+    "version": "1.0.0rc3",
+    "channel": "local",
+    "status": "IMPLEMENTED",
+    "official_release": "BLOCKED",
+    "published": false,
+    "report": "../.local/review-rc2-20261214/REPORT.md",
+    "run_id": "run-20261214T101902Z-510d7ff4",
+    "branch": "fix/rc2-review-findings",
+    "independent_review": "NOT_RUN"
+  },
+  "previous_rc": {
     "version": "1.0.0rc2",
     "channel": "local",
     "status": "IMPLEMENTED",
@@ -289,9 +300,9 @@
     "report": "../.local/levels-20261214/REPORT.md",
     "run_id": "run-20261214T070239Z-b961e222",
     "branch": "feature/verification-levels",
-    "independent_review": "NOT_RUN"
+    "independent_review": "L2_SYNTHETIC_MATCHED_UNATTESTED"
   },
-  "previous_rc": {
+  "previous_rc1": {
     "version": "1.0.0rc1",
     "channel": "local",
     "status": "IMPLEMENTED",

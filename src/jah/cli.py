@@ -25,7 +25,7 @@ ASSURANCE = {
 }
 COMMANDS={
  "assurance l1":"suite! task? candidate? input? standard-pin? repo? out?",
- "assurance prepare":"suite! task? candidate? input? standard-pin? repo? author out",
+ "assurance prepare":"suite! task? candidate? input? standard-pin? repo? author expected-reviewer? out",
  "assurance l2":"request pin reviewer out repo?",
  "assurance compare":"request pin result result-pin repo?",
  "assurance l3":"freeze candidate bundle review replay repo?",
@@ -70,7 +70,7 @@ def dispatch(a):
             spec = assurance.subject(suite=a.suite, task=a.task, candidate=a.candidate,
                                      input=a.input, standard_pin=a.standard_pin)
             if cmd == "assurance prepare":
-                return assurance.prepare(spec, a.author, a.out, a.repo)
+                return assurance.prepare(spec, a.author, a.out, a.repo, expected_reviewer=a.expected_reviewer)
             result = assurance.local(spec, a.repo)
             if a.out:
                 publish(a.out, result)
@@ -186,6 +186,8 @@ def main(argv=None):
     try:
         result=dispatch(a)
         state=result.get("decision") or result.get("status") or result.get("checks")
+        if a.cmd == "assurance l1" and result["scope"] == "preflight":
+            state=result["observations"]["decision"]
         code={"deny":3,"rejected":4,"blocked":5,"needs_input":5}.get(state,0) if isinstance(state,str) else 0
     except (ValueError,KeyError,TypeError,AttributeError,IndexError,PermissionError,OSError,subprocess.SubprocessError) as exc:
         code=(3 if isinstance(exc,PermissionError) else 5 if isinstance(exc,FileNotFoundError) else

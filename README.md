@@ -1,6 +1,6 @@
 # JCHENG Agent Harness
 
-**1.0.0rc2 · Local release candidate** · [Source installation](docs/install.md) · [Offline kit in Chinese](docs/rc.md)
+**1.0.0rc3 · Local release candidate** · [Source installation](docs/install.md) · [Offline kit in Chinese](docs/rc.md)
 
 Start with `.venv/bin/jah assurance l1 --suite`. [Verification levels](docs/assurance.md) cover L1 local checks, L2 independent replay and L3 protected verdicts. Only L3 uses the existing formal decision path.
 

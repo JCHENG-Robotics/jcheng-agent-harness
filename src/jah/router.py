@@ -13,8 +13,11 @@ def route(task):
     paths=task["allowed_paths"]
     reasons=[]
     missing=[]
-    sensitive={"hardware","firmware","deploy","production","standards",".github","credentials","drivers","protocols",".jah","hooks"}
-    if any(set(p.lower().split("/")) & sensitive or p.lower().endswith((".pem",".key",".env","protocol.json")) for p in paths):
+    sensitive={"hardware","firmware","deploy","production","standards",".github","credentials","secrets",".ssh",".gnupg",".aws",".kube","drivers","protocols",".jah","hooks"}
+    if any(set(p.lower().split("/")) & sensitive or any(
+            part.startswith(".env.") or part in ("id_rsa","id_ed25519",".netrc",".npmrc","credentials.json","secrets.json")
+            or part.endswith((".pem",".key",".p12",".pfx",".env","protocol.json"))
+            for part in p.lower().split("/")) for p in paths):
         reasons.append("sensitive path")
     if task.get("environment","offline")!="offline" or task.get("data_class")=="real":
         reasons.append("unapproved environment or data")

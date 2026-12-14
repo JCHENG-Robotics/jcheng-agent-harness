@@ -19,13 +19,26 @@ def scope(repo,task,candidate):
     require(re.fullmatch("[0-9a-f]{40}",candidate),"candidate SHA")
     base=task["base_commit"]
     for rev in (base,candidate):
+        try:
+            git(repo, "rev-parse", "--quiet", "--verify", rev + "^{object}")
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode == 1:
+                raise ValueError("missing Git object") from exc
+            raise
         require(git(repo,"cat-file","-t",rev)==b"commit\n","commit required")
-    git(repo,"merge-base","--is-ancestor",base,candidate)
+    try:
+        git(repo,"merge-base","--is-ancestor",base,candidate)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 1:
+            raise PermissionError("candidate is not a descendant of base") from exc
+        raise
     changed=git(repo,"diff-tree","-r","--no-renames","--no-commit-id","--name-only","-z",base,candidate)
     names=sorted(p.decode() for p in changed.split(b"\0") if p)
     if not set(names)<=set(task["allowed_paths"]) or (names and "workspace.write" not in task["requested_capabilities"]):
         raise PermissionError("scope changed")
-    if any(p not in ("src/manifest.py","src/jcheng_learning/validate/engine.py") for p in names):
+    permitted = {"example/manifest-audit": "src/manifest.py",
+                 "JCHENG-Robotics/jcheng-learning": "src/jcheng_learning/validate/engine.py"}
+    if task["repository"] not in permitted or any(p != permitted[task["repository"]] for p in names):
         raise PermissionError("path lacks registered runner")
     if task["type"]=="bugfix":
         require(names,"empty fix")
@@ -52,6 +65,16 @@ def limits():
                        (resource.RLIMIT_CPU,16),(resource.RLIMIT_AS,1024**3),(resource.RLIMIT_NOFILE,128)]:
         resource.setrlimit(kind,(limit,limit))
 
+# The fixed, isolated interpreter checks the actual namespace before the probe.
+_NET_CHECK = """
+import os, socket, sys
+if {name for _, name in socket.if_nameindex()} != {"lo"}:
+    sys.exit(126)
+os.write(2, b"jah-loopback-only\\n")
+os.execv(sys.argv[1], sys.argv[1:])
+"""
+
+
 def sandbox(root,probe,check):
     argv=["/usr/bin/bwrap","--unshare-all","--die-with-parent","--clearenv",
           "--setenv","PATH","/usr/bin","--setenv","OPENBLAS_NUM_THREADS","1",
@@ -60,7 +83,8 @@ def sandbox(root,probe,check):
           "--ro-bind","/etc/ld.so.cache","/etc/ld.so.cache",
           "--ro-bind","/etc/alternatives","/etc/alternatives","--proc","/proc","--dev","/dev",
           "--size","67108864","--tmpfs","/tmp","--ro-bind",str(root),"/work",
-          "--ro-bind",str(probe),"/check.py","--remount-ro","/","--chdir",check["cwd"],"--",*check["argv"]]
+          "--ro-bind",str(probe),"/check.py","--remount-ro","/","--chdir",check["cwd"],"--",
+          "/usr/bin/python3","-ISB","-c",_NET_CHECK,*check["argv"]]
     with tempfile.TemporaryFile() as out,tempfile.TemporaryFile() as err:
         proc=subprocess.Popen(argv,env={"PATH":"/usr/bin"},stdin=subprocess.DEVNULL,stdout=out,
               stderr=err,start_new_session=True,preexec_fn=limits,cwd=root)
@@ -72,8 +96,13 @@ def sandbox(root,probe,check):
             except ProcessLookupError:
                 pass
             proc.wait()
+            code=124
+        err.seek(0)
+        if err.readline(64) != b"jah-loopback-only\n":
+            raise PermissionError("probe network isolation unconfirmed")
+        if code == 124:
             return 124,b""
-        if out.tell()>=check["output_limit"] or err.tell()>=check["output_limit"]:
+        if out.tell()>=check["output_limit"] or os.fstat(err.fileno()).st_size>=check["output_limit"]:
             return 125,b""
         out.seek(0)
         return code,out.read()

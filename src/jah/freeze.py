@@ -41,6 +41,28 @@ def check_grant(task,approval):
     if not set(grant["actions"])<=set(host["actions"]):
         raise PermissionError("host restrictions")
 
+def _history(record):
+    """Authenticate every revision. Historical grants never confer current authority."""
+    tip = data = open_signed(record, "owner")
+    while True:
+        task = validate("task", data["task"])
+        entry = validate("freeze", data["freeze"])
+        approval = validate("approval", data["approval"])
+        require(entry["issuer"] == "owner" and entry["task_digest"] == digest(task)
+                and approval["task_digest"] == entry["task_digest"] and approval["id"] == digest(entry),
+                "broken freeze binding")
+        if task["revision"] == 1:
+            require("previous" not in entry and "parent" not in data, "unexpected previous freeze")
+            return tip
+        require("previous" in entry and "parent" in data, "missing signed previous freeze")
+        parent = open_signed(data["parent"], "owner")
+        require(digest(parent) == entry["previous"], "previous freeze digest mismatch")
+        before = validate("task", parent["task"])
+        require(before["task_id"] == task["task_id"] and before["revision"] + 1 == task["revision"]
+                and parent["freeze"]["issued_at"] <= entry["issued_at"], "wrong revision chain")
+        data = parent
+
+
 def freeze(task,out,previous=None,repo="."):
     from pathlib import Path
     if task.get("repository")!="example/manifest-audit":
@@ -48,7 +70,8 @@ def freeze(task,out,previous=None,repo="."):
     fields=material(task)
     if task["revision"]!=1:
         require(previous is not None,"missing previous freeze")
-        old=open_signed(load(previous),"owner")
+        parent=load(previous)
+        old=_history(parent)
         require(old["task"]["task_id"]==task["task_id"] and old["task"]["revision"]+1==task["revision"],"revision")
         fields["previous"]=digest(old)
     else:
@@ -60,13 +83,15 @@ def freeze(task,out,previous=None,repo="."):
           end=(datetime.now(timezone.utc)+timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"))
     check_grant(task,grant)
     body=dict(task=task,freeze=entry,approval=grant,adoption=binding(repo,task))
+    if previous is not None:
+        require(old["freeze"]["issued_at"] <= entry["issued_at"], "previous freeze is in the future")
+        body["parent"] = parent
     publish(out,envelope(body,"owner"))
     return {"freeze_digest":digest(body),"trust":"protected" if protected() else "local"}
 
 def thaw(record):
-    data=open_signed(record,"owner")
-    entry=validate("freeze",data["freeze"])
-    require(entry["issuer"]=="owner" and data["approval"]["id"]==digest(entry),"approval id")
+    data=_history(record)
+    entry=data["freeze"]
     for key,value in material(data["task"]).items():
         require(entry[key]==value,"frozen "+key+" changed")
     check_grant(data["task"],data["approval"])

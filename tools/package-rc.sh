@@ -12,8 +12,12 @@ mkdir -- "$2"
 out=$(realpath -e "$2")
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-git archive "$rev" | tar -x -C "$work"
+git archive --prefix=jah-source/ "$rev" | gzip -n -9 > "$out/source.tar.gz"
+git cat-file commit "$rev" > "$out/commit.raw"
+python3.12 -IB tools/verify-source.py "$out/source.tar.gz" "$out/commit.raw" "$rev"
+tar -xzf "$out/source.tar.gz" --strip-components=1 -C "$work"
 cd "$work"
+printf '%s\n' "$rev" > SOURCE_COMMIT
 version=$(cat VERSION)
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+rc[1-9][0-9]*$ ]]
 name=jah-$version-linux-x86_64
@@ -36,7 +40,8 @@ cp -r third_party CHANGELOG.md requirements.lock VERSION "$dest/"
 cp docs/assurance.md "$dest/ASSURANCE.md"
 cp docs/rc.md "$dest/README.md"
 cp tools/offline-install.sh "$dest/install.sh"
-cp tools/run-l2.sh "$dest/run-l2.sh"
+cp tools/run-l2.sh tools/verify-source.py "$dest/"
+cp src/jah/isolation.py "$dest/isolation.py"
 env/bin/python -IB - "$dest" "$rev" <<'PY'
 from pathlib import Path
 import hashlib, json, sys

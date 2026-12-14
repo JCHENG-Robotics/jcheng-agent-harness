@@ -1,5 +1,9 @@
 # Resume the local mission
 
+Branch fix/rc2-review-findings uses 1.0.0rc3. See docs/assurance.md. Local receipt locations are relative to the original workspace only. Read ../.local/review-rc2-20261214/REPORT.md. The RC2 return was compared with the original RC2 CLI. Retain the previous binaries and requests for replay. No release or business authorization was granted.
+
+## Previous RC2
+
 Branch feature/verification-levels uses local 1.0.0rc2. See docs/assurance.md and ../.local/levels-20261214/REPORT.md. The local CLI is .venv-rc2/bin/jah. RC1 remains in .venv. No independent identity is certified by fixture tests. Phase 11, Phase 21 and release remain blocked.
 
 ## Previous RC1

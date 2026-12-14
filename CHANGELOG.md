@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0rc3 · Local follow-up to RC2 review
+
+- Refuse disallowed, unclassified or unlabeled tasks before exporting or replaying L2 records.
+- Pin suite inputs, expose runtime and unsigned identity limits, and validate the reviewer label when requested.
+- Check actual isolation before installation and probe execution. Diagnose missing venv support.
+- Verify the signed revision chain, constrain Git paths per runner, and distinguish invalid or unrelated commits.
+- Include an offline source tree checker and the exact packaged commit. Keep RC2 evidence separate.
+
 ## 1.0.0rc2 · Local development branch
 
 - Add jah assurance for L1 self-checks, L2 pinned offline reruns and L3 delegation to the existing protected verdict.
