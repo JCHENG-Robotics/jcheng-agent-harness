@@ -1,6 +1,10 @@
 # Resume the local mission
 
-Branch fix/task-a-readonly-qc adds read-only metadata QC v2. See docs/rc.md and ../.local/task-a-20261215/REPORT.zh-CN.md. Use .venv-task-a/bin/jah for this development build. Retain .venv-rc3 for historical receipts. REAL179 R2 uses the original frozen wheel. Its developer rerun and any external launcher review apply only to that kit. No independent acceptance of this development branch, business-data repair, training or release.
+## Task A complete · 2026-12-15
+
+Branch fix/task-a-readonly-qc implements metadata QC v2 at 593825b. See docs/rc.md and ../.local/task-a-20261215/REPORT.zh-CN.md. Use .venv-task-a/bin/jah for this development build and .venv-rc3 for historical receipts.
+
+The external REAL179 R2 run completed A1. The launcher P1 is technically closed for that kit. See [scope and limitations](docs/verification.md) and the superseding local review at ../.local/r2-review-D8w0c9VV/REVIEW.zh-CN.md. The kit used frozen RC3. Independent QC v2 review remains outstanding. Keep the dataset quarantined. Conversion fixes belong to Task B. Phase 11, Phase 21 and release remain blocked.
 
 ## Previous RC3 boundary fixes
 

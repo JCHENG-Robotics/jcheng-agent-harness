@@ -1,4 +1,12 @@
-# Verification and limitations · 2026-12-13
+# Verification and limitations
+
+## REAL179 R2 launcher regression · 2026-12-15
+
+The external reviewer ran the unchanged official command in a fresh terminal. The original tool shell inherited extra file descriptors. The terminal transcript and driver recorded exit 0 after 659 seconds. The reviewer used the frozen RC3 kit, with direct log redirection and the original descriptor and isolation checks. The review covered all 179 episodes and 358 views.
+
+The three core JSON files matched the earlier external replay and the developer R2 run byte for byte. All three eight-entry evidence manifests verified. Recomputing the summary with the original checker reproduced the returned bytes. This closes the launcher-specific P1 for R2. Report and host identity remain unauthenticated.
+
+The run did not evaluate metadata QC v2. All 179 episodes remain quarantined. Conversion fidelity, physical timing, action and calibration evidence, training eligibility, Phase 11, Phase 21 and release remain unresolved.
 
 ## RC2 reviewer return · 2026-12-14
 
