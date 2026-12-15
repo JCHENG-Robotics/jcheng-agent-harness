@@ -6,6 +6,8 @@ Start with `.venv/bin/jah assurance l1 --suite`. [Verification levels](docs/assu
 
 After installation try `.venv/bin/jah check --task examples/task.json` or `.venv/bin/jah qc --input examples/qc.json`. Both commands run offline without keys. The candidate is unpublished and requires fresh evidence.
 
+The development branch adds [streaming batch QC](docs/rc.md). Run `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text` with a fresh installation. The fixture has one pending review and exits 4. Replay archived receipts with the frozen RC3 build.
+
 ## Hosted version
 
 **v0.1.1 · Engineering Preview** · Private repository · [简体中文](README.zh-CN.md)

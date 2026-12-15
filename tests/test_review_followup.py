@@ -111,7 +111,7 @@ class Sharing(unittest.TestCase):
                 isolation.check_offline()
 
     def test_sample_binding(self):
-        for name in ("task.json", "qc.json", "qc-invalid.json"):
+        for name in ("task.json", "qc.json", "qc-invalid.json", "qc-batch.json", "qc-views.jsonl"):
             (self.d/"examples").mkdir(exist_ok=True)
             shutil.copyfile(ROOT/"examples"/name, self.d/"examples"/name)
         shutil.copyfile(ROOT/"requirements.lock", self.d/"requirements.lock")

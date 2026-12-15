@@ -35,7 +35,7 @@ bash tools/install.sh "$work/env" "$dest/wheels"
 [[ "$(env/bin/jah --version)" == "$version" ]]
 cp env/jcheng_agent_harness-"$version"-py3-none-any.whl "$dest/wheels/"
 mkdir "$dest/examples"
-cp examples/{task,qc,qc-invalid}.json "$dest/examples/"
+cp examples/{task,qc,qc-invalid,qc-batch}.json examples/qc-views.jsonl "$dest/examples/"
 cp -r third_party CHANGELOG.md requirements.lock VERSION "$dest/"
 cp docs/assurance.md "$dest/ASSURANCE.md"
 cp docs/rc.md "$dest/README.md"

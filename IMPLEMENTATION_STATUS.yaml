@@ -293,6 +293,17 @@
     "independent_review": "L2_SYNTHETIC_MATCHED_UNATTESTED",
     "review_report": "../.local/review-rc3-sii0bW/REPORT.md"
   },
+  "task_a_qc": {
+    "branch": "fix/task-a-readonly-qc",
+    "run_id": "run-20261215T034245Z-5c5ba335",
+    "channel": "local-development",
+    "report": "../.local/task-a-20261215/REPORT.zh-CN.md",
+    "receipt": "jah-metadata-qc-v2",
+    "r2_developer_replay": "MATCHED",
+    "r2_independent_review": "PENDING",
+    "published": false,
+    "official_release": "BLOCKED"
+  },
   "rc3_followup": {
     "branch": "fix/rc3-l2-boundaries",
     "run_id": "run-20261214T122106Z-f186922b",

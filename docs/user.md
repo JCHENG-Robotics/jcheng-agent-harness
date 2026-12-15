@@ -1,6 +1,10 @@
 # Local user guide
 
-For a first run, use the [README](../README.md). The CLI prints one JSON object. Use --format text for indentation. Help and version are terminal text. Success 0, invalid input 2, permission 3, demonstrated rejection 4, missing or blocked 5, infrastructure 6. A blocked verdict never qualifies for delivery.
+For a first run, use the [README](../README.md). The CLI prints one JSON object. Use --format text for a concise QC summary or formatted output. Help and version are terminal text. Success 0, invalid input 2, permission 3, demonstrated rejection 4, missing or blocked 5, infrastructure 6. A blocked verdict never qualifies for delivery.
+
+## Read-only QC
+
+Use `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text` on the development build. This synthetic example has two episodes, four views and one pending review. Exit 4 includes quarantine for missing evidence. Add `--out` with a new filename for a full JSON report. See [the batch input guide](rc.md). Single-document QC still accepts the original normalized input. Use the original installation and inputs for historical receipt hashes.
 
 ## Workflow
 

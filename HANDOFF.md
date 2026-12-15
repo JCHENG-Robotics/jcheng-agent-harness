@@ -1,5 +1,9 @@
 # Resume the local mission
 
+Branch fix/task-a-readonly-qc adds read-only metadata QC v2. See docs/rc.md and ../.local/task-a-20261215/REPORT.zh-CN.md. Use .venv-task-a/bin/jah for this development build. Retain .venv-rc3 for historical receipts. REAL179 R2 uses the original frozen wheel. Its developer rerun and any external launcher review apply only to that kit. No independent acceptance of this development branch, business-data repair, training or release.
+
+## Previous RC3 boundary fixes
+
 Branch fix/rc3-l2-boundaries contains unreleased changes after the RC3 review. See ../.local/review-rc3-sii0bW/REPORT.md in the original workspace. Only the frozen 79d7991ad4c531b5ea42db0b2212a539088c93e5 build received the external L2 return. Its eight synthetic observations matched. Identity and host remain unverified. Use .venv-rc3/bin/jah for that return. The development branch has local regression coverage only. Phase 11, Phase 21 and release remain blocked.
 
 ## Frozen RC3

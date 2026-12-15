@@ -20,7 +20,7 @@ for d in VERSION SOURCE_COMMIT policies profiles skills contracts routes playboo
   if test -e "$d"; then cp -r "$d" "$stage/src/jah/resources/"; fi
 done
 mkdir -p "$stage/src/jah/resources/examples"
-cp examples/{task,qc,qc-invalid}.json "$stage/src/jah/resources/examples/"
+cp examples/{task,qc,qc-invalid,qc-batch}.json examples/qc-views.jsonl "$stage/src/jah/resources/examples/"
 find "$stage" -name __pycache__ -type d -prune -exec rm -rf -- '{}' +
 "$py" -m pip wheel -q --no-build-isolation --no-deps --wheel-dir "$1" "$stage"
 "$py" -m pip install -q --no-deps "$1"/*.whl

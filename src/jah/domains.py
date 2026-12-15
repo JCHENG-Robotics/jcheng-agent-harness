@@ -1,6 +1,6 @@
 """Data-only interfaces for domain review. No arbitrary command dispatch."""
 from .contracts import load,require,ROOT
-from .qc import audit
+from .qc import batch
 from .research import reproduce
 from .control import monitor
 from .benchmark import compare
@@ -12,7 +12,7 @@ from .router import route
 
 def run(kind,request,repo):
     if kind=="qc":
-        return audit(request["episodes"],request["standard"],request["digest"])
+        return batch(request)
     if kind=="research":
         return reproduce(request["plan"],request["digest"],request["rows"])
     if kind=="control":

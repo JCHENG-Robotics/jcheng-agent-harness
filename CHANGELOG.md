@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Separate declared metadata violations from missing evidence. Preserve source splits and keep quarantine exit 4.
+- Check all expected episode views together for duplicate digests and cross-split collection groups. Add a concise read-only summary and versioned QC results. Replay old receipts with their original build.
 - Check supported L2 runtime claims before execution and comparison. Keep the declaration unsigned.
 - Reject exposed home contents, SSH configuration and whole /etc mounts in offline checks.
 - Explain how to recover from a packaged source commit mismatch without weakening the binding.

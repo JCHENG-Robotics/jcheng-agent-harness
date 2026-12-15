@@ -29,7 +29,7 @@ COMMANDS={
  "assurance l2":"request pin reviewer out repo?",
  "assurance compare":"request pin result result-pin repo?",
  "assurance l3":"freeze candidate bundle review replay repo?",
- "check":"task repo? candidate? out?", "qc":"input pin? out?",
+ "check":"task repo? candidate? out?", "qc":"input pin? records? out?",
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
  "task validate":"task","route":"task","task freeze":"task out previous? repo?",
@@ -54,7 +54,9 @@ def parser():
         sub=groups[prefix].add_parser(name,help=hint,description=hint,allow_abbrev=prefix!="assurance")
         sub.set_defaults(cmd=cmd)
         for field in fields.split():
-            if field.endswith("!"):
+            if cmd == "qc" and field == "records?":
+                sub.add_argument("--records", help="JSONL view records for a complete --input batch manifest")
+            elif field.endswith("!"):
                 sub.add_argument("--"+field[:-1],action="store_true")
             else:
                 sub.add_argument("--"+field.rstrip("?"),required=not field.endswith("?"),
@@ -87,8 +89,10 @@ def dispatch(a):
             from .preflight import check
             result=check(load(a.task),a.repo,a.candidate)
         else:
-            from .qc import batch
-            result=batch(load(a.input),a.pin)
+            from .qc import batch, read_views, view_batch
+            request = load(a.input)
+            result = (view_batch(request, read_views(a.records), a.pin)
+                      if a.records is not None else batch(request, a.pin))
         if a.out:
             publish(a.out,result)
         return result
@@ -157,12 +161,8 @@ def render(result, style):
                 lines.append(render(detail, style))
         return "\n".join(lines)
     if style == "text" and result.get("scope") == "offline-metadata":
-        lines = [f"元数据检查  {result['total']} 条，需隔离 {result['quarantined']} 条。未核验媒体，未授权训练。"]
-        for item in result["episodes"]:
-            if item["reasons"]:
-                label = json.dumps(item["id"],ensure_ascii=False)
-                lines.append(f"  {label}  {', '.join(item['reasons'])}")
-        return "\n".join(lines)
+        from .qc import brief
+        return brief(result)
     if style == "text" and result.get("scope") == "preflight":
         state = {"allow":"可按计划继续", "needs_input":"需补充信息", "deny":"已拒绝"}[result["decision"]]
         lines = [f"任务预检  {state}。未执行候选代码，仍需独立复验。"]

@@ -14,6 +14,8 @@
 
 本地 RC 未发布，原冻结候选和正式门禁保持独立。
 
+开发分支支持[多相机批次质检与报告解读](docs/rc.md)。用新安装的 CLI 执行 `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text`。示例有 1 个回合待审核，预期退出 4。旧 RC3 包保留用于历史回放。
+
 ## 已托管版本
 
 **v0.1.1 · Engineering Preview（工程预览版）** · 组织私有仓库 · [English](README.md)
