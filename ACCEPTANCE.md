@@ -1,6 +1,6 @@
 # Acceptance
 
-The development line is 1.0.0rc3. L2 observations from RC2 match the original eight synthetic checks. They do not carry over to RC3. No protected L3 acceptance, business pilot acceptance or release authorization has been issued. See [scope](docs/verification.md).
+The development line is 1.0.0rc4. L2 observations from RC2 match the original eight synthetic checks. Each candidate requires its own evidence. The project owner closed Phases 11 and 21 for scheduling on 2026-12-16. No protected L3 acceptance, business pilot acceptance or release authorization has been issued. See [scope](docs/verification.md).
 
 ## Historical preview
 

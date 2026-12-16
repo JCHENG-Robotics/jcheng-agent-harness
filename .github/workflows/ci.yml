@@ -9,11 +9,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Install isolated runner prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap python3.12-venv
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Check candidate without issuer credentials
-        run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install --require-hashes -r requirements.lock
-          PATH="$PWD/.venv/bin:$PATH" make lint test
+        env:
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash tools/check-rc.sh "$CANDIDATE"

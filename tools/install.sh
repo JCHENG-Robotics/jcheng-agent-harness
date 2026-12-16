@@ -14,7 +14,7 @@ py="$1/bin/python"
 "$py" -m pip install -q --no-index --find-links "$2" --require-hashes -r requirements.lock
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
-cp -r pyproject.toml src "$stage/"
+cp -r LICENSE pyproject.toml src "$stage/"
 mkdir -p "$stage/src/jah/resources"
 for d in VERSION SOURCE_COMMIT policies profiles skills contracts routes playbooks checks integrations verification third_party requirements.lock CHANGELOG.md; do
   if test -e "$d"; then cp -r "$d" "$stage/src/jah/resources/"; fi

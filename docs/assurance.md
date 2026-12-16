@@ -28,7 +28,7 @@ jah assurance prepare --suite --author codex --expected-reviewer deepseek --out 
 
 通过单独可信渠道把命令输出的 request_pin 和安装包 SHA-256 交给复验者。请审核后再转移请求文件。--input 会内嵌整份合成或构造元数据，--task 会内嵌整份任务。不得放入密钥、私有实验数据或受限描述。涉及仓库时需要双方持有获准的同一 Git 对象，各自在命令中指定 --repo。真实业务签发走原流程。
 
-RC3 使用第 2 版 L2 格式。旧记录只能交给原版本核对。请求生成后 7 天内可执行，历史结果可在到期后核对。复验时间应落在请求窗口内且不得晚于核对时钟。建议用 --expected-reviewer 预先指定复验者标签。未指定时无法校验具体模型名。标签、时间和环境都是自报信息。identity_attested 与 environment_attested 均为 false。更换结果和外部摘要仍不能建立身份信任。
+RC3 和 RC4 使用第 2 版 L2 格式。旧记录只能交给原版本核对。请求生成后 7 天内可执行，历史结果可在到期后核对。复验时间应落在请求窗口内且不得晚于核对时钟。建议用 --expected-reviewer 预先指定复验者标签。未指定时无法校验具体模型名。标签、时间和环境都是自报信息。identity_attested 与 environment_attested 均为 false。更换结果和外部摘要仍不能建立身份信任。
 
 仅当任务路由允许且 data_class 明确为 synthetic 或 constructed 时，才允许导出或重跑任务。请先审查目标文本及路径，避免在允许的任务中手工加入敏感内容。拒绝的任务不能通过导出接口传输。元数据负例仍允许复跑，异常结果仍为 rejected。
 
@@ -82,7 +82,7 @@ bash kit/install.sh "$work/venv" &&
     --result "$RESULT" --result-pin "$RESULT_SHA256"
 ```
 
-**RC3 复验后的开发分支** 仅接受 Linux x86_64、CPython 3.12.x 和相同依赖锁摘要。不同补丁版本可重算，命令摘要中的 runtime_attested=false 表示运行环境仍由复验方声明。启动前和运行时都拒绝挂载整个 /etc、暴露 /etc/ssh，以及非空、不可读或链接形式的 /home 和 /root。操作者仍须提供无敏感挂载的隔离环境。这些补丁未包含在冻结的 RC3 中。
+**RC4** 仅接受 Linux x86_64、CPython 3.12.x 和相同依赖锁摘要。不同补丁版本可重算，命令摘要中的 runtime_attested=false 表示运行环境仍由复验方声明。启动前和运行时都拒绝挂载整个 /etc、暴露 /etc/ssh，以及非空、不可读或链接形式的 /home 和 /root。操作者仍须提供无敏感挂载的隔离环境。这些补丁未包含在冻结的 RC3 中。
 
 ## L3
 

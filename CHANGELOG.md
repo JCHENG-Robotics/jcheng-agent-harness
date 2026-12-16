@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.0rc4 · Release candidate
+
+- Adopt Apache-2.0 and carry the license, dependency inventory and source commit in the distribution.
+- Provision bubblewrap in both hosted checks. Verify the head commit, run the offline suite and compare two builds before installing from the archive.
+- Verify externally signed CI claims against the protected authority, run, attempt, commit, version and archive bytes with `jah ci verify`.
 
 - Separate declared metadata violations from missing evidence. Preserve source splits and keep quarantine exit 4.
 - Check all expected episode views together for duplicate digests and cross-split collection groups. Add a concise read-only summary and versioned QC results. Replay old receipts with their original build.

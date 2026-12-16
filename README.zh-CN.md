@@ -1,6 +1,6 @@
 # JCHENG Agent Harness
 
-**1.0.0rc3 · 本地试用**　[离线包快速入门](docs/rc.md) · [源码安装](docs/install.md)
+**1.0.0rc4 · 本地试用**　[离线包快速入门](docs/rc.md) · [源码安装](docs/install.md)
 
 [三级验证](docs/assurance.md) 支持 L1 本地自检、L2 隔离重跑、L3 原生正式判定。前两级不授予正式验收。
 
@@ -14,19 +14,19 @@
 
 本地 RC 未发布，原冻结候选和正式门禁保持独立。
 
-开发分支支持[多相机批次质检与报告解读](docs/rc.md)。用新安装的 CLI 执行 `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text`。示例有 1 个回合待审核，预期退出 4。旧 RC3 包保留用于历史回放。
+RC4 支持[多相机批次质检与报告解读](docs/rc.md)。用新安装的 CLI 执行 `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text`。示例有 1 个回合待审核，预期退出 4。旧 RC3 包保留用于历史回放。
 
-## 已托管版本
+## 发布范围
 
-**v0.1.1 · Engineering Preview（工程预览版）** · 组织私有仓库 · [English](README.md)
+组织私有仓库 · [English](README.md)
 
 JAH 定位为 JCHENG-Robotics 的 **Engineering Infrastructure Layer（工程基础设施层）**。它校验工程任务契约、选择已锁定的审查流程、从 Git 对象导出受限检查输入，并依据冻结标准核对签名证据。独立检出后即可在组织之外使用。
 
-|正式门禁|状态|仍需的证据|
+|阶段|项目进度|正式发布所需证据|
 |---|---|---|
-|Phase 11 独立复验|**BLOCKED**|独立受保护身份、针对同一候选的干净复验和签发的逐项发现|
-|Phase 21 真实业务试点|**BLOCKED**|仓主批准的接入、独立复验、可信判定和可复核回滚|
-|v1.0 正式发布|**HOLD**|全部强制阶段与系统门禁、可信 CI、许可证决策及明确发布授权|
+|Phase 11 独立复验|负责人认定完成|独立受保护身份、针对同一候选的干净复验和签发的逐项发现|
+|Phase 21 真实业务试点|负责人认定完成|仓主批准的接入、独立复验、可信判定和可复核回滚|
+|v1.0 正式发布|**HOLD**|全部强制阶段与系统门禁、可信 CI、正式签名及明确发布授权|
 
 [试点](docs/pilot.md)使用真实业务仓的校验入口和合成离线数据。开发者自测与建议性 CI 均不能授予正式验收。独立审核和业务试点通过、各仓所有者批准前，禁止强制接入其他生态仓库。
 
@@ -52,9 +52,9 @@ bash tools/install.sh .venv "$WHEELHOUSE"
 
 ## 版本与使用范围
 
-冻结的 JAH 源码提交为 `8ed0e92b18cada4e452cb39597085ba7c523baf5`。后续文档与打包辅助工具保留该提交。学习仓候选在[试点记录](docs/pilot.md)中单独标识。原始日志、独立复验包、签发材料和业务仓检出均留在仓外。历史报告里的本地路径对应原构建环境。
+历史版本 0.1.1 的源码提交为 `8ed0e92b18cada4e452cb39597085ba7c523baf5`。每份新安装包的 manifest.json 记录对应的源码提交。学习仓候选在[试点记录](docs/pilot.md)中单独标识。原始日志、独立复验包、签发材料和业务仓检出均留在仓外。历史报告里的本地路径对应原构建环境。
 
-项目自身尚无获批的对外开源许可证，当前仅限内部使用。第三方条款见[归属说明](third_party/NOTICE.md)、[来源登记](third_party/sources.lock.json)和[依赖许可](third_party/licenses)。
+JAH 采用 [Apache-2.0](LICENSE) 许可。第三方条款见[归属说明](third_party/NOTICE.md)、[来源登记](third_party/sources.lock.json)和[依赖许可](third_party/licenses)。
 
 [架构](docs/architecture.md) · [CLI](docs/user.md) · [开发与技能编写](docs/development.md) · [接入](docs/integration.md) · [安全](docs/security.md) · [上游参考](docs/adr/0001-upstream.md) · [验证报告](docs/verification.md) · [发布准备度](docs/release/readiness.md)
 

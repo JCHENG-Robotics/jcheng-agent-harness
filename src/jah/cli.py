@@ -29,6 +29,7 @@ COMMANDS={
  "assurance l2":"request pin reviewer out repo?",
  "assurance compare":"request pin result result-pin repo?",
  "assurance l3":"freeze candidate bundle review replay repo?",
+ "ci verify":"candidate claim bundle",
  "check":"task repo? candidate? out?", "qc":"input pin? records? out?",
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
@@ -66,6 +67,9 @@ def parser():
 
 def dispatch(a):
     cmd=a.cmd
+    if cmd == "ci verify":
+        from .ci import verify
+        return verify(a.candidate, a.claim, a.bundle)
     if cmd.startswith("assurance "):
         from . import assurance
         if cmd in ("assurance l1", "assurance prepare"):

@@ -1,4 +1,4 @@
-# JAH 1.0.0rc3 本地试用
+# JAH 1.0.0rc4 本地试用
 
 Linux x86_64 需要 CPython 3.12、venv、ensurepip 和 Bash。首次使用前，从可信渠道核对压缩包 SHA-256。解包后进入目录，运行以下命令。全程离线，安装到新的 .venv，已有目录会被保留。
 
@@ -25,7 +25,7 @@ Ubuntu 需要具备完整 python3.12-venv 支持。缺少 ensurepip 时安装器
 
 未授权的采集通道或来源会使整批输入无效，返回 2。普通质量异常返回 4。L1 忽略部分扩展元数据字段，L2 导出会拒绝未登记的扩展字段。权限或路径策略拒绝的任务返回 3，非祖先候选属于此类。缺失的 Git 对象返回 2。
 
-## 只读批次质检（RC3 之后的开发分支）
+## 只读批次质检（RC4）
 
 用本分支新安装的 `jah` 运行。旧版 RC3 仍用于原始收据复算。普通单视图文件可以继续用 `jah qc --input examples/qc.json --format text`。需要跨回合、跨相机核对时，传入整批清单和逐行视图文件。
 
@@ -66,4 +66,4 @@ jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl \
 
 每版单独解包，也可用 `bash install.sh /全新绝对路径`。先检查新版本，再切换使用的 bin/jah 路径。回滚时切回旧路径。卸载程序可在本版目录运行 `.venv/bin/python -m pip uninstall -y jcheng-agent-harness`，独立环境里的依赖仍会保留。
 
-这是未签名的内部候选。manifest.json 记录代码提交和各安装包摘要，SHA256SUMS 用于检查文件完整性。原 0.1.1 的冻结记录和签发均不适用于这个新版本。正式发布仍需独立复验、业务试点和发布授权。
+JAH 采用 Apache-2.0 许可，全文见 LICENSE。sbom.json 记录本包的依赖、来源与摘要。这是未签名的内部候选。manifest.json 记录代码提交和各安装包摘要，SHA256SUMS 用于检查文件完整性。原 0.1.1 的冻结记录和签发均不适用于这个新版本。正式发布仍需独立复验、业务试点和发布授权。
