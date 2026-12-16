@@ -25,11 +25,12 @@ ASSURANCE = {
 }
 COMMANDS={
  "assurance l1":"suite! task? candidate? input? standard-pin? repo? out?",
- "assurance prepare":"suite! task? candidate? input? standard-pin? repo? author out",
+ "assurance prepare":"suite! task? candidate? input? standard-pin? repo? author expected-reviewer? out",
  "assurance l2":"request pin reviewer out repo?",
  "assurance compare":"request pin result result-pin repo?",
  "assurance l3":"freeze candidate bundle review replay repo?",
- "check":"task repo? candidate? out?", "qc":"input pin? out?",
+ "ci verify":"candidate claim bundle",
+ "check":"task repo? candidate? out?", "qc":"input pin? records? out?",
  "domain":"kind input repo?",
  "doctor":"repo?", "audit":"repo out online!", "init-local":"out",
  "task validate":"task","route":"task","task freeze":"task out previous? repo?",
@@ -54,7 +55,9 @@ def parser():
         sub=groups[prefix].add_parser(name,help=hint,description=hint,allow_abbrev=prefix!="assurance")
         sub.set_defaults(cmd=cmd)
         for field in fields.split():
-            if field.endswith("!"):
+            if cmd == "qc" and field == "records?":
+                sub.add_argument("--records", help="JSONL view records for a complete --input batch manifest")
+            elif field.endswith("!"):
                 sub.add_argument("--"+field[:-1],action="store_true")
             else:
                 sub.add_argument("--"+field.rstrip("?"),required=not field.endswith("?"),
@@ -64,13 +67,16 @@ def parser():
 
 def dispatch(a):
     cmd=a.cmd
+    if cmd == "ci verify":
+        from .ci import verify
+        return verify(a.candidate, a.claim, a.bundle)
     if cmd.startswith("assurance "):
         from . import assurance
         if cmd in ("assurance l1", "assurance prepare"):
             spec = assurance.subject(suite=a.suite, task=a.task, candidate=a.candidate,
                                      input=a.input, standard_pin=a.standard_pin)
             if cmd == "assurance prepare":
-                return assurance.prepare(spec, a.author, a.out, a.repo)
+                return assurance.prepare(spec, a.author, a.out, a.repo, expected_reviewer=a.expected_reviewer)
             result = assurance.local(spec, a.repo)
             if a.out:
                 publish(a.out, result)
@@ -87,8 +93,10 @@ def dispatch(a):
             from .preflight import check
             result=check(load(a.task),a.repo,a.candidate)
         else:
-            from .qc import batch
-            result=batch(load(a.input),a.pin)
+            from .qc import batch, read_views, view_batch
+            request = load(a.input)
+            result = (view_batch(request, read_views(a.records), a.pin)
+                      if a.records is not None else batch(request, a.pin))
         if a.out:
             publish(a.out,result)
         return result
@@ -157,12 +165,8 @@ def render(result, style):
                 lines.append(render(detail, style))
         return "\n".join(lines)
     if style == "text" and result.get("scope") == "offline-metadata":
-        lines = [f"元数据检查  {result['total']} 条，需隔离 {result['quarantined']} 条。未核验媒体，未授权训练。"]
-        for item in result["episodes"]:
-            if item["reasons"]:
-                label = json.dumps(item["id"],ensure_ascii=False)
-                lines.append(f"  {label}  {', '.join(item['reasons'])}")
-        return "\n".join(lines)
+        from .qc import brief
+        return brief(result)
     if style == "text" and result.get("scope") == "preflight":
         state = {"allow":"可按计划继续", "needs_input":"需补充信息", "deny":"已拒绝"}[result["decision"]]
         lines = [f"任务预检  {state}。未执行候选代码，仍需独立复验。"]
@@ -186,6 +190,8 @@ def main(argv=None):
     try:
         result=dispatch(a)
         state=result.get("decision") or result.get("status") or result.get("checks")
+        if a.cmd == "assurance l1" and result["scope"] == "preflight":
+            state=result["observations"]["decision"]
         code={"deny":3,"rejected":4,"blocked":5,"needs_input":5}.get(state,0) if isinstance(state,str) else 0
     except (ValueError,KeyError,TypeError,AttributeError,IndexError,PermissionError,OSError,subprocess.SubprocessError) as exc:
         code=(3 if isinstance(exc,PermissionError) else 5 if isinstance(exc,FileNotFoundError) else

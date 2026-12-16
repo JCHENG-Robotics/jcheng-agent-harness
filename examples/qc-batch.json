@@ -1,0 +1,50 @@
+{
+  "standard": {
+    "sources": {
+      "sample-01": "645b064aff90549d3c85df8dff15f8265461e5f6f5e8376f2cd45d1938460227",
+      "sample-02": "cc788b7251a7d6b9cdfa8e467f3f2556266897378ee2cefed334e43f351abc3e"
+    },
+    "partitions": {
+      "sample-01": {
+        "split": "train",
+        "group": "demo"
+      },
+      "sample-02": {
+        "split": "validation",
+        "group": "other"
+      }
+    },
+    "views": {
+      "top": {
+        "unit": "rad",
+        "transform": "camera-arm@1",
+        "calibration": "demo@1",
+        "clock": "mono",
+        "period": 10,
+        "skew": 1,
+        "streams": {
+          "rgb": [
+            16,
+            12
+          ]
+        }
+      },
+      "wrist": {
+        "unit": "rad",
+        "transform": "wrist-arm@1",
+        "calibration": "demo@1",
+        "clock": "mono",
+        "period": 10,
+        "skew": 1,
+        "streams": {
+          "rgb": [
+            16,
+            12
+          ]
+        }
+      }
+    }
+  },
+  "digest": "5286d23b37a4e815b8bf98b80499a4fb9aa8681c6c45d8083fb499e86aa27782",
+  "context": "dev"
+}

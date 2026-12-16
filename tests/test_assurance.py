@@ -93,7 +93,7 @@ class Levels(unittest.TestCase):
         self.prepare("--suite")
         with self.assertRaises(PermissionError):
             assurance.replay(self.req, self.pin, "Fixture-DEV", self.res)
-        with patch("jah.assurance.socket.if_nameindex", return_value=[(1,"lo"),(2,"eth0")]):
+        with patch("jah.isolation.socket.if_nameindex", return_value=[(1,"lo"),(2,"eth0")]):
             with self.assertRaises(PermissionError):
                 assurance.replay(self.req, self.pin, "other", self.res)
         with patch("jah.assurance.os.geteuid", return_value=0):

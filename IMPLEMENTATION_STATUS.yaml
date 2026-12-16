@@ -281,6 +281,46 @@
   "hardware": "not_run",
   "published": false,
   "local_rc": {
+    "version": "1.0.0rc3",
+    "channel": "local",
+    "status": "IMPLEMENTED",
+    "official_release": "BLOCKED",
+    "published": false,
+    "report": "../.local/review-rc2-20261214/REPORT.md",
+    "run_id": "run-20261214T101902Z-510d7ff4",
+    "branch": "fix/rc2-review-findings",
+    "commit": "79d7991ad4c531b5ea42db0b2212a539088c93e5",
+    "independent_review": "L2_SYNTHETIC_MATCHED_UNATTESTED",
+    "review_report": "../.local/review-rc3-sii0bW/REPORT.md"
+  },
+  "task_a_qc": {
+    "branch": "fix/task-a-readonly-qc",
+    "run_id": "run-20261215T034245Z-5c5ba335",
+    "channel": "local-development",
+    "report": "../.local/task-a-20261215/REPORT.zh-CN.md",
+    "receipt": "jah-metadata-qc-v2",
+    "r2_developer_replay": "MATCHED",
+    "plan_status": "COMPLETED",
+    "implementation_commit": "593825b5b38f9981ae5e56fa5e2268674b9bf9a3",
+    "r2_independent_review": "PASSED_LAUNCHER_ONLY_UNATTESTED",
+    "r2_launcher_p1": "CLOSED_TECHNICAL",
+    "r2_review_run_id": "run-20261215T051944Z-0e53b484",
+    "r2_review_report": "../.local/r2-review-D8w0c9VV/REVIEW.zh-CN.md",
+    "r2_evidence_sha256": "f5dd0be455be89ea3e60d0acb43df4a1c8560f494b571363d8845782f4317583",
+    "qc_v2_independent_review": "NOT_RUN",
+    "published": false,
+    "official_release": "BLOCKED"
+  },
+  "rc3_followup": {
+    "branch": "fix/rc3-l2-boundaries",
+    "run_id": "run-20261214T122106Z-f186922b",
+    "channel": "local-development",
+    "published": false,
+    "official_release": "BLOCKED",
+    "findings": ["P2-RC3-1", "P2-RC3-2", "P3-RC3-1"],
+    "independent_review": "NOT_RUN"
+  },
+  "previous_rc": {
     "version": "1.0.0rc2",
     "channel": "local",
     "status": "IMPLEMENTED",
@@ -289,9 +329,9 @@
     "report": "../.local/levels-20261214/REPORT.md",
     "run_id": "run-20261214T070239Z-b961e222",
     "branch": "feature/verification-levels",
-    "independent_review": "NOT_RUN"
+    "independent_review": "L2_SYNTHETIC_MATCHED_UNATTESTED"
   },
-  "previous_rc": {
+  "previous_rc1": {
     "version": "1.0.0rc1",
     "channel": "local",
     "status": "IMPLEMENTED",

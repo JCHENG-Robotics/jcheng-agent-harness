@@ -18,12 +18,25 @@ jobs:
           CURRENT: ${{ github.event.pull_request.head.sha }}
         run: |
           [[ "$REQUESTED" =~ ^[0-9a-f]{40}$ && "$REQUESTED" == "$CURRENT" ]]
+      - name: Install isolated runner prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apparmor bubblewrap python3.12-venv
+          # On the disposable hosted VM, allow only the distro bwrap to create its sandbox.
+          if ! /usr/bin/bwrap --unshare-all --ro-bind /usr /usr \
+            --symlink usr/lib /lib --symlink usr/lib64 /lib64 -- /usr/bin/true; then
+            sudo apparmor_parser --add <<'PROFILE'
+          abi <abi/4.0>,
+          profile jah-ci-bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           ref: ${{ inputs.candidate }}
       - name: Advisory tests only
-        run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install --require-hashes -r requirements.lock
-          PATH="$PWD/.venv/bin:$PATH" make lint test
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: bash tools/check-rc.sh "$CANDIDATE"

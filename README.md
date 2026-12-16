@@ -1,22 +1,24 @@
 # JCHENG Agent Harness
 
-**1.0.0rc2 · Local release candidate** · [Source installation](docs/install.md) · [Offline kit in Chinese](docs/rc.md)
+**1.0.0rc4 · Local release candidate** · [Source installation](docs/install.md) · [Offline kit in Chinese](docs/rc.md)
 
 Start with `.venv/bin/jah assurance l1 --suite`. [Verification levels](docs/assurance.md) cover L1 local checks, L2 independent replay and L3 protected verdicts. Only L3 uses the existing formal decision path.
 
 After installation try `.venv/bin/jah check --task examples/task.json` or `.venv/bin/jah qc --input examples/qc.json`. Both commands run offline without keys. The candidate is unpublished and requires fresh evidence.
 
-## Hosted version
+RC4 adds [streaming batch QC](docs/rc.md). Run `jah qc --input examples/qc-batch.json --records examples/qc-views.jsonl --format text` with a fresh installation. The fixture has one pending review and exits 4. Replay archived receipts with the frozen RC3 build.
 
-**v0.1.1 · Engineering Preview** · Private repository · [简体中文](README.zh-CN.md)
+## Release scope
+
+Private repository · [简体中文](README.zh-CN.md)
 
 JAH is the **Engineering Infrastructure Layer** for JCHENG-Robotics. It validates engineering task contracts, selects versioned review procedures, runs bounded offline checks on Git objects and checks signed evidence against frozen criteria. It can also run in a standalone checkout outside the organization.
 
-| Gate | Status | Evidence still needed |
+| Phase | Project status | Evidence for formal release |
 |---|---|---|
-| Phase 11 · Independent review | **BLOCKED** | Protected reviewer identity, a clean independent replay and signed findings for the exact candidate |
-| Phase 21 · Business pilot | **BLOCKED** | Owner-approved integration, independent verification, a trusted verdict and rollback evidence for the real repository |
-| v1.0 · Release | **HOLD** | All mandatory phase and system gates, protected CI, license decision and explicit release approval |
+| Phase 11 · Independent review | Completed by owner decision | Protected reviewer identity, a clean independent replay and signed findings for the exact candidate |
+| Phase 21 · Business pilot | Completed by owner decision | Owner-approved integration, independent verification, a trusted verdict and rollback evidence for the real repository |
+| v1.0 · Release | **HOLD** | All mandatory phase and system gates, protected CI, signing and explicit release approval |
 
 The [pilot](docs/pilot.md) exercised a real validator with synthetic offline inputs. Developer checks and advisory CI cannot grant formal acceptance. Keep adoption optional until independent review and the business pilot pass and each repository owner approves integration.
 
@@ -42,9 +44,9 @@ The fixture suite creates disposable Git commits and test identities. Keep outpu
 
 ## Provenance and use
 
-The frozen JAH source is `8ed0e92b18cada4e452cb39597085ba7c523baf5`. Later documentation and packaging aids preserve that commit. The separate learning candidate is identified in the [pilot record](docs/pilot.md). Raw evidence, review packets, signing material and business checkouts stay outside this repository. References to local paths in historical reports describe the original build environment.
+The historical 0.1.1 source is `8ed0e92b18cada4e452cb39597085ba7c523baf5`. Each new kit records its own commit in manifest.json. The separate learning candidate is identified in the [pilot record](docs/pilot.md). Raw evidence, review packets, signing material and business checkouts stay outside this repository. References to local paths in historical reports describe the original build environment.
 
-No outbound open-source license has been approved for JAH. Keep this preview internal. Third-party terms and attributions remain in [NOTICE](third_party/NOTICE.md), the [source register](third_party/sources.lock.json) and [dependency licenses](third_party/licenses).
+JAH is licensed under [Apache-2.0](LICENSE). Third-party terms and attributions remain in [NOTICE](third_party/NOTICE.md), the [source register](third_party/sources.lock.json) and [dependency licenses](third_party/licenses).
 
 [Architecture](docs/architecture.md) · [CLI](docs/user.md) · [Development and skills](docs/development.md) · [Integration](docs/integration.md) · [Security](docs/security.md) · [Upstream review](docs/adr/0001-upstream.md) · [Verification](docs/verification.md) · [Release readiness](docs/release/readiness.md)
 

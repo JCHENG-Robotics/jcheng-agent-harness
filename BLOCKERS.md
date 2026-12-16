@@ -1,6 +1,6 @@
 # Blockers
 
-Private Engineering Preview hosting is in scope. License selection, trusted signing, reviewer independence, production CI and publication remain open. The following 2026-12-13 observations retain their original scope. A GitHub push cannot discharge an acceptance gate.
+Private Engineering Preview hosting is in scope. The owner selected Apache-2.0 on 2026-12-16. Trusted signing, reviewer independence, production CI and publication remain open. The following 2026-12-13 observations retain their original scope. A GitHub push cannot discharge an acceptance gate.
 
 - 00 Local inventory and pytest only. Remote and owner authority unknown.
 - 10 Local tamper detection only. No production issuer, external trust or shared export.

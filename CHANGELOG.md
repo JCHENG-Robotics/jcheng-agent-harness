@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.0rc4 · Release candidate
+
+- Adopt Apache-2.0 and carry the license, dependency inventory and source commit in the distribution.
+- Provision bubblewrap in both hosted checks. Verify the head commit, run the offline suite and compare two builds before installing from the archive.
+- Verify externally signed CI claims against the protected authority, run, attempt, commit, version and archive bytes with `jah ci verify`.
+
+- Separate declared metadata violations from missing evidence. Preserve source splits and keep quarantine exit 4.
+- Check all expected episode views together for duplicate digests and cross-split collection groups. Add a concise read-only summary and versioned QC results. Replay old receipts with their original build.
+- Check supported L2 runtime claims before execution and comparison. Keep the declaration unsigned.
+- Reject exposed home contents, SSH configuration and whole /etc mounts in offline checks.
+- Explain how to recover from a packaged source commit mismatch without weakening the binding.
+
+## 1.0.0rc3 · Local follow-up to RC2 review
+
+- Refuse disallowed, unclassified or unlabeled tasks before exporting or replaying L2 records.
+- Pin suite inputs, expose runtime and unsigned identity limits, and validate the reviewer label when requested.
+- Check actual isolation before installation and probe execution. Diagnose missing venv support.
+- Verify the signed revision chain, constrain Git paths per runner, and distinguish invalid or unrelated commits.
+- Include an offline source tree checker and the exact packaged commit. Keep RC2 evidence separate.
+
 ## 1.0.0rc2 · Local development branch
 
 - Add jah assurance for L1 self-checks, L2 pinned offline reruns and L3 delegation to the existing protected verdict.

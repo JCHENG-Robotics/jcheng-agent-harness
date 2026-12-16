@@ -1,5 +1,21 @@
 # Resume the local mission
 
+## Task A complete · 2026-12-15
+
+Branch fix/task-a-readonly-qc implements metadata QC v2 at 593825b. See docs/rc.md and ../.local/task-a-20261215/REPORT.zh-CN.md. Use .venv-task-a/bin/jah for this development build and .venv-rc3 for historical receipts.
+
+The external REAL179 R2 run completed A1. The launcher P1 is technically closed for that kit. See [scope and limitations](docs/verification.md) and the superseding local review at ../.local/r2-review-D8w0c9VV/REVIEW.zh-CN.md. The kit used frozen RC3. Independent QC v2 review remains outstanding. Keep the dataset quarantined. Conversion fixes belong to Task B. Phase 11, Phase 21 and release remain blocked.
+
+## Previous RC3 boundary fixes
+
+Branch fix/rc3-l2-boundaries contains unreleased changes after the RC3 review. See ../.local/review-rc3-sii0bW/REPORT.md in the original workspace. Only the frozen 79d7991ad4c531b5ea42db0b2212a539088c93e5 build received the external L2 return. Its eight synthetic observations matched. Identity and host remain unverified. Use .venv-rc3/bin/jah for that return. The development branch has local regression coverage only. Phase 11, Phase 21 and release remain blocked.
+
+## Frozen RC3
+
+Branch fix/rc2-review-findings uses 1.0.0rc3. See docs/assurance.md. Local receipt locations are relative to the original workspace only. Read ../.local/review-rc2-20261214/REPORT.md. The RC2 return was compared with the original RC2 CLI. Retain the previous binaries and requests for replay. No release or business authorization was granted.
+
+## Previous RC2
+
 Branch feature/verification-levels uses local 1.0.0rc2. See docs/assurance.md and ../.local/levels-20261214/REPORT.md. The local CLI is .venv-rc2/bin/jah. RC1 remains in .venv. No independent identity is certified by fixture tests. Phase 11, Phase 21 and release remain blocked.
 
 ## Previous RC1

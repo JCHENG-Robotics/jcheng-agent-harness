@@ -1,4 +1,20 @@
-# Verification and limitations · 2026-12-13
+# Verification and limitations
+
+## REAL179 R2 launcher regression · 2026-12-15
+
+The external reviewer ran the unchanged official command in a fresh terminal. The original tool shell inherited extra file descriptors. The terminal transcript and driver recorded exit 0 after 659 seconds. The reviewer used the frozen RC3 kit, with direct log redirection and the original descriptor and isolation checks. The review covered all 179 episodes and 358 views.
+
+The three core JSON files matched the earlier external replay and the developer R2 run byte for byte. All three eight-entry evidence manifests verified. Recomputing the summary with the original checker reproduced the returned bytes. This closes the launcher-specific P1 for R2. Report and host identity remain unauthenticated.
+
+The run did not evaluate metadata QC v2. All 179 episodes remain quarantined. Conversion fidelity, physical timing, action and calibration evidence, training eligibility, Phase 11, Phase 21 and release remain unresolved.
+
+## RC2 reviewer return · 2026-12-14
+
+The supplied unsigned DeepSeek observation for commit `93cb650ea10b5f6a9c5d2e1f6980f2e438f4a988` matched all eight synthetic observations when recomputed with RC2. The observation and its checksum came through the same message. The reviewer reports using a CPython 3.12.16 overlay after the host 3.12.3 venv bootstrap failed. Identity and runtime remain declared. No real business trial, hardware or L3 conclusion follows.
+
+The original source archive reproduces tree `812e6eae790a2712debc2d16b6d7e80a7f57468f` for that commit. The RC3 follow-up requires new evidence. Its local tests cover policy refusals, isolation, evidence binding and revision history. See [verification levels](assurance.md).
+
+## Historical 0.1.1 results
 
 **Verified locally** against engineering commit 8ed0e92b18cada4e452cb39597085ba7c523baf5. **System acceptance BLOCKED**. Rebuilding from a clean local clone and running 36 tests against the installed wheel produced the same bytes as the earlier installation. The complete build output is ../.local/rebuild3.log. Local receipts under evidence/NN.json link to dated raw logs. Historical hashes describe the incremental source at that phase, so later changes may supersede individual file digests.
 

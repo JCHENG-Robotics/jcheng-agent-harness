@@ -51,3 +51,7 @@ Use an isolated repository. No remote or hardware actions. External authorities 
 - 22 · Exercise offline install, upgrade, downgrade, uninstall and per-repository conflicts without enabling a shared gate.
 
 - 23 · Verify a byte-identical local development wheel, signed inventory and blocked release status for 8ed0e92.
+
+## 2026-12-16 · RC4
+
+The owner closed Phases 11 and 21 for project scheduling and selected Apache-2.0 for JAH. The authorized remote scope is a separate private candidate branch and a GitHub Actions run. The release verifier evaluates signed evidence for the exact candidate. RC4 separates the post-RC3 fixes from the archived RC3 artifacts.
